@@ -33,7 +33,7 @@ Full Bangla + English UI, works offline, and the Android APK is only ~700 KB.
 
 ## 📦 Version
 
-Current: **v1.5** — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
+Current: **v1.6** — fully playable in phone portrait AND landscape (rotate any time), — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
 mineshafts/dungeons, observer/repeater, sneak & critical hits, calmer rain.
 
 ## ℹ️ About
