@@ -1,2 +1,42 @@
-# Block-Haven
-My game
+# ⛏️ Blockhaven
+
+**খনন করো, বানাও, বসের সঙ্গে লড়ো — সম্পূর্ণ ফ্রি!**
+Mine, craft, build your haven, then survive the night.
+
+Blockhaven is a free voxel survival game that runs in the browser and on Android.
+Full Bangla + English UI, works offline, and the Android APK is only ~700 KB.
+
+▶ **Play in browser / ডাউনলোড ওয়েবসাইট:** https://zaramoni9697-blip.github.io/Block-Haven/
+
+## 🎮 Features · যা যা আছে
+
+- 🌍 Endless voxel world — villages, jungle, desert temples, mineshafts, dungeons
+- 🐉 Two bosses — Emberwing Dragon and Aurora Warden (win the **Aurora Wings** and glide!)
+- 🌌 Third dimension — the floating **Aurora Isles**, reached through a portal you build
+- 🛡️ Village raids, wandering trader, villager professions & trading
+- ⚡ Sparkline circuits — lever, wire, piston, iron door, dispenser, observer, repeater
+- 🔨 113 crafting recipes, furnace, anvil, brewing stand, enchants
+- 🐺 Tame wolves & cats, ride horses, boats and minecarts, farm crops, keep bees
+- 🏆 14 achievements + full statistics, Free-Fire-style lobby
+- 🇧🇩 Complete Bangla UI (English toggle), landscape phone play, autosave
+
+## 📱 Android APK ইনস্টল
+
+1. [Releases](https://github.com/zaramoni9697-blip/Block-Haven/releases) থেকে সর্বশেষ **Blockhaven.apk** ডাউনলোড করো।
+2. ফাইলে ট্যাপ করো; Android চাইলে **“install unknown apps” → Allow** দাও।
+3. **Install → Open** — ফোন কাত করে খেলো। কোনো permission বা ইন্টারনেট লাগবে না।
+
+## 🕹️ Controls
+
+- **Phone:** left joystick to move, drag to look, on-screen mine/place/jump buttons, backpack for inventory.
+- **Computer:** WASD + mouse, click to mine/place, Space to jump, E for inventory.
+
+## 📦 Version
+
+Current: **v1.5** — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
+mineshafts/dungeons, observer/repeater, sneak & critical hits, calmer rain.
+
+## ℹ️ About
+
+An original game made in Bangladesh 🇧🇩 — all names, designs and sounds are our own.
+Single-file HTML5 (`play.html`), no external requests, saves stay on your device.
