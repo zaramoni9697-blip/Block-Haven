@@ -38,5 +38,7 @@ mineshafts/dungeons, observer/repeater, sneak & critical hits, calmer rain.
 
 ## ℹ️ About
 
-An original game made in Bangladesh 🇧🇩 — all names, designs and sounds are our own.
+**Developed by Md Foysal Alom · তৈরি করেছেন Md Foysal Alom** 🇧🇩
+
+An original game made in Bangladesh — all names, designs and sounds are our own.
 Single-file HTML5 (`play.html`), no external requests, saves stay on your device.
