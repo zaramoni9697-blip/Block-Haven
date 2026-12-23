@@ -134,6 +134,22 @@ canvas{display:block;touch-action:none}
 #houseMats{font-size:14px;background:#e8e4d8;border:2px solid #999;padding:8px 10px;margin:8px 0;line-height:1.6}
 #btnSneak{right:150px;bottom:104px;width:58px;height:58px;font-size:22px}
 #raidBar{position:absolute;top:54px;left:50%;transform:translateX(-50%);background:rgba(80,10,10,.82);border:2px solid #ffb3a3;color:#fff;border-radius:10px;padding:6px 14px;font-weight:800;display:none;text-shadow:1px 1px 0 #000}
+
+/* v1.8 quest tree */
+#questTabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+#questTabs button{flex:1 1 90px;min-height:44px;border:2px solid #555;border-radius:9px;background:#cfcfcf;font-weight:800;font-size:14px;cursor:pointer;color:#222}
+#questTabs button.on{background:#7ee83a;border-color:#2c5c1e}
+#questProg{height:16px;border:2px solid #555;border-radius:8px;background:#ddd;overflow:hidden;margin:4px 0 8px}
+#questProg i{display:block;height:100%;background:linear-gradient(90deg,#57b52e,#7ee83a);width:0%}
+.qChapter{font-weight:900;font-size:16px;margin:14px 0 6px;color:#2c5c1e}
+.qCard{background:#c9c9c9;border:2px solid #666;border-left:8px solid #888;border-radius:10px;padding:9px 11px;margin:0 0 7px;color:#333}
+.qCard.open{background:#fff7d6;border-left-color:#e8a13a}
+.qCard.done{background:#dff2c8;border-left-color:#57b52e;color:#173d0d}
+.qCard.claimed{opacity:.75}
+.qCard b{font-size:15px}.qCard .qd{display:block;font-size:12.5px;line-height:1.4;margin:2px 0}
+.qCard .qr{display:block;font-size:12.5px;font-weight:700}
+.qCard .qclaim{margin-top:7px;min-height:42px;width:100%;border:2px solid #2c5c1e;border-radius:9px;background:linear-gradient(#8fe84a,#57b52e);font-weight:900;font-size:15px;cursor:pointer;color:#10240a}
+.qCard .qclaim:disabled{background:#bbb;border-color:#777;color:#555;cursor:default}
 .achGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}
 .achCard{background:#bdbdbd;border:2px solid #555;border-radius:10px;padding:9px;color:#333}
 .achCard.done{background:#cde8b8;border-color:#3e7d27;color:#173d0d}
@@ -507,7 +523,7 @@ canvas{display:block;touch-action:none}
   .lobBottom .bigPlay{flex:0 0 46%;width:auto;min-height:60px;font-size:25px}
 }
 
-/* ---------- v1.7.3: duplicate lobby Settings+language removed (both in top-right gear Settings); v1.7.2 lobby/customize fixes (Md phone screenshots 2026-12-23) ---------- */
+/* ---------- v1.8.0: duplicate lobby Settings+language removed (both in top-right gear Settings); v1.7.2 lobby/customize fixes (Md phone screenshots 2026-12-23) ---------- */
 .lobCol{align-items:stretch}
 .lobCol .lobBtn{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;line-height:1.2}
 #title .lobBottom{flex-wrap:wrap}
@@ -565,7 +581,7 @@ canvas{display:block;touch-action:none}
       </div>
       <div class="lobRight">
         <div id="lobWorldInfo"></div>
-        <button class="lobBtn lobCardBtn" id="btnLobbyAch">🏆 অর্জন ও হিসাব</button>
+        <button class="lobBtn lobCardBtn" id="btnLobbyAch">🌳 মিশন ও অর্জন</button>
       </div>
     </div>
     <div class="lobBottom">
@@ -600,7 +616,7 @@ canvas{display:block;touch-action:none}
     <div class="help" id="howBox"></div>
     <div class="navRow"><button class="mcbtn" id="btnBackHow">← ফিরে যাও</button></div>
   </div>
-  <div class="foot"><span>Blockhaven v1.7.3 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
+  <div class="foot"><span>Blockhaven v1.8.0 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
 </div>
 <div id="rotHint"><span>📱 কাত করলে বড় স্ক্রিন পাবে · Rotate for a wider view</span><button class="mcbtn" id="btnRotateAnyway" aria-label="Dismiss">✕</button></div>
 
@@ -2894,7 +2910,7 @@ function doPlace(){
   if(hit0&&hit0.id===B.JUKEBOX){playJukebox();return 1;}
   if(typeof batch3Use==='function'&&batch3Use(hit0,held))return 1;
   if(typeof batch2Use==='function'&&batch2Use(hit0,held))return 1;
-  if(hit0&&(hit0.id===B.LEVER||hit0.id===B.LEVER_ON)){const on=hit0.id===B.LEVER;setBlock(hit0.x,hit0.y,hit0.z,on?B.LEVER_ON:B.LEVER);SFX.click();toast(on?'🔌 Lever ON — Spark power flowing':'🔌 Lever OFF',1600);sparkUpdate(hit0.x,hit0.y,hit0.z);return 1;}
+  if(hit0&&(hit0.id===B.LEVER||hit0.id===B.LEVER_ON)){const on=hit0.id===B.LEVER;setBlock(hit0.x,hit0.y,hit0.z,on?B.LEVER_ON:B.LEVER);if(on&&window.__questFlag)window.__questFlag('leverOn');SFX.click();toast(on?'🔌 Lever ON — Spark power flowing':'🔌 Lever OFF',1600);sparkUpdate(hit0.x,hit0.y,hit0.z);return 1;}
   if(hit0&&(hit0.id===B.TRAPDOOR||hit0.id===B.TRAPDOOR_OPEN)){const open=hit0.id===B.TRAPDOOR;setBlock(hit0.x,hit0.y,hit0.z,open?B.TRAPDOOR_OPEN:B.TRAPDOOR);SFX.click();return 1;}
   if(hit0&&hit0.id===B.IRONDOOR){placeHint('🚪 Iron Door needs Spark power: place a Lever next to it, or run Spark Wire from a lever to the door');return 1;} // crafting table opens crafting (was a dead block before)
   { // use aimed at a villager = trade (same as tapping with ⛏)
@@ -3335,7 +3351,7 @@ function refreshTrade(){
     row.prepend(itemIcon(t.give,atlas.cv));row.querySelector('.rn').after(itemIcon(t.get,atlas.cv));
     row.addEventListener('click',()=>{
       if(G.mode!=='creative'&&!take(t.give,t.gn)){toast(bn?'❌ কেনাবেচা হলো না — '+tradeName(t.give)+' ×'+t.gn+' লাগবে, তোমার কাছে আছে '+count(t.give)+'। আরও জোগাড় করে এসো':'❌ Trade failed — you need '+itemName(t.give)+' ×'+t.gn+', you have '+count(t.give)+' ('+(t.gn-count(t.give))+' more). Gather more and come back',3800);return;}
-      give(t.get,t.tn);
+      give(t.get,t.tn);if(typeof statAdd==='function')statAdd('trades',1);if(window.__questFlag)window.__questFlag('traded');
       if(ensureHotbar(t.get,false)<0)bagToast(t.get);
       SFX.level();toast(bn?'🤝 কেনাবেচা হয়ে গেছে! '+tradeName(t.give)+' ×'+t.gn+' → পেলে '+tradeName(t.get)+' ×'+t.tn:'🤝 Trade done! '+itemName(t.give)+' ×'+t.gn+' → you received '+itemName(t.get)+' ×'+t.tn,3200);
       updateHUD();refreshHand();refreshTrade();
@@ -3895,7 +3911,7 @@ function openInv(){
     const costTxt=Object.entries(r.cost).map(([k,v])=>itemName(+k)+' ×'+v+(G.mode==='creative'?'':' ('+(bn?'আছে ':'have ')+count(+k)+')')).join(' + ');
     row.innerHTML='<span class="rn">'+itemName(r.out)+' ×'+r.n+'</span><span class="rc">'+(bn?'লাগবে: ':'Needs: ')+costTxt+'</span>'+(can?'<span class="go">'+(bn?'বানাও':'Craft')+'</span>':'<span class="rc">'+(bn?'উপকরণ কম':'Missing materials')+'</span>');
     row.prepend(itemIcon(r.out,atlas.cv));
-    if(can)row.addEventListener('click',()=>{if(G.mode==='survival')for(const[k,v]of Object.entries(r.cost))take(+k,v);give(r.out,r.n);
+    if(can)row.addEventListener('click',()=>{if(G.mode==='survival')for(const[k,v]of Object.entries(r.cost))take(+k,v);give(r.out,r.n);if(typeof statAdd==='function')statAdd('crafts',1);if(window.__questFlag)window.__questFlag('craft_'+r.out);
       // crafted item goes to an empty hotbar slot if there is one; if the
       // hotbar is full it stays in the bag (give() already stored it) — it
       // must never push another type out of the hotbar.
@@ -4079,7 +4095,7 @@ function batch2MobUse(m,held){
     const food=m.kind==='wolf'?B.BONE:B.RAWFISH;
     if(!m.tamed&&held===food){
       if(G.mode==='survival'&&!take(food,1))return true;
-      if(Math.random()<.45){m.tamed=true;m.hp=m.maxhp;
+      if(Math.random()<.45){m.tamed=true;m.hp=m.maxhp;if(window.__questFlag)window.__questFlag('tamed');
         toast(m.kind==='wolf'?'🐺 The wolf is tamed! It will follow you and fight monsters':'🐱 The cat is tamed! It will follow you — and creepers hate cats',4600);
         spawnParticles(m.grp.position.x,m.grp.position.y+1,m.grp.position.z,B.REDSTONE,12);SFX.level();}
       else toast(m.kind==='wolf'?'🐺 The wolf ate the bone but is not tamed yet — try another':'🐱 The cat ate the fish but is not tamed yet — try another',3400);
@@ -4487,7 +4503,7 @@ function sparkUpdate(cx,cy,cz){
         if(above===B.AIR||(movable&&(above2===B.AIR||above2===B.WATER))){
           if(movable)setBlock(x,y+2,z,above);
           if(movable)setBlock(x,y+1,z,B.AIR);
-          setBlock(x,y,z,id===B.PISTON?B.PISTON_ON:B.STICKY_ON);SFX.click();
+          setBlock(x,y,z,id===B.PISTON?B.PISTON_ON:B.STICKY_ON);SFX.click();if(window.__questFlag)window.__questFlag('pistonOn');
         }
       }
       else if((id===B.PISTON_ON||id===B.STICKY_ON)&&!on){
@@ -4671,8 +4687,8 @@ function renderAchPanel(){
 }
 function openAchPanel(){$('achPanel').style.display='flex';renderAchPanel();if(document.pointerLockElement)document.exitPointerLock();}
 /* ---- save/load batch3 ---- */
-function batch3Save(){return{stats:G.stats||{},ach:G.ach||{},ench2:G.ench2||{},wings:!!G.wings,visitedEmber:!!G._visitedEmber,visitedAurora:!!G._visitedAurora,wardenDown:!!G._wardenDown,wardenCdUntil:G._wardenCdUntil||0,glided:!!G._glided,beaconOn:!!G._beaconOn,cheated:!!G.cheated};}
-function batch3Load(d){d=d||{};G.stats=d.stats||{};G.ach=d.ach||{};G.ench2=d.ench2||{};G.wings=!!d.wings;G._visitedEmber=!!d.visitedEmber;G._visitedAurora=!!d.visitedAurora;G._wardenDown=!!d.wardenDown;G._wardenCdUntil=d.wardenCdUntil||0;G._glided=!!d.glided;G._beaconOn=!!d.beaconOn;G.cheated=!!d.cheated;G.raid=null;}
+function batch3Save(){return{stats:G.stats||{},ach:G.ach||{},ench2:G.ench2||{},wings:!!G.wings,visitedEmber:!!G._visitedEmber,visitedAurora:!!G._visitedAurora,wardenDown:!!G._wardenDown,wardenCdUntil:G._wardenCdUntil||0,glided:!!G._glided,beaconOn:!!G._beaconOn,cheated:!!G.cheated,quests:(typeof questSaveState==='function'?questSaveState():null)};}
+function batch3Load(d){d=d||{};G.stats=d.stats||{};G.ach=d.ach||{};G.ench2=d.ench2||{};G.wings=!!d.wings;G._visitedEmber=!!d.visitedEmber;G._visitedAurora=!!d.visitedAurora;G._wardenDown=!!d.wardenDown;G._wardenCdUntil=d.wardenCdUntil||0;G._glided=!!d.glided;G._beaconOn=!!d.beaconOn;G.cheated=!!d.cheated;G.quests=(typeof questNorm==='function'?questNorm(d.quests):(d.quests||{done:{},claimed:{},flags:{}}));G.raid=null;}
 function batch3Reset(){batch3Load(null);G.gliding=false;G.wingT=30;}
 /* ---- Aurora Isles generation ---- */
 function auroraIslandAt(x,z){
@@ -4879,7 +4895,7 @@ killMob=function(m){
  const wasHostile=m.hostile,kind=m.kind;
  _killMob(m);
  if(wasHostile)statAdd('mobsKilled',1);
- if(kind==='golem'||kind==='dragon'||kind==='aurorawarden'){statAdd('bosses',1);}
+ if(kind==='golem'||kind==='dragon'||kind==='aurorawarden'){statAdd('bosses',1);}if(kind==='dragon'&&window.__questFlag)window.__questFlag('dragonDown');
  if(kind==='aurorawarden'){G._wardenDown=true;G._wardenCdUntil=Date.now()+15*60*1000;toast(isBn()?'🏆 অরোরা প্রহরী পরাজিত! অরোরা ডানা আর অরোরা হৃদয় তুলে নাও!':'🏆 Aurora Warden defeated! Pick up the Aurora Wings and Aurora Heart!',6400);updateBossBar();}
  if(m.raid&&G.raid)G.raid.left=Math.max(0,(G.raid.left||1)-1);
  achCheck();
@@ -5871,7 +5887,7 @@ function applyLang(){
   store('bh_lang2',lang);
   if(window.__locStatic)window.__locStatic(lang==='bn');
   set('btnLobbyWorlds',lang==='bn'?'🌍 ওয়ার্ল্ডসমূহ':'🌍 Worlds');
-set('btnLobbyAch',lang==='bn'?'🏆 অর্জন ও হিসাব':'🏆 Achievements & stats');
+set('btnLobbyAch',lang==='bn'?'🌳 মিশন ও অর্জন':'🌳 Quests & achievements');
   if(window.__updateLobby)window.__updateLobby();
 }
 document.querySelectorAll('#langSeg button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;applyLang();renderQuest(true);});});
@@ -6174,7 +6190,7 @@ $('btnSnap').onclick=async()=>{
     const file=new File([blob],'blockhaven-photo.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Blockhaven'});
     else{const a=document.createElement('a');a.href=url;a.download='blockhaven-photo.png';a.click();}
-    toast(T('📸 ছবি তৈরি!','📸 Photo saved!'));
+    if(window.__questFlag)window.__questFlag('photo');toast(T('📸 ছবি তৈরি!','📸 Photo saved!'));
   }catch(e){if(e&&e.name!=='AbortError')toast(T('⚠ ছবি তোলা যায়নি','⚠ Photo failed'));}
 };
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('photoMode'))setPhoto(false);});
@@ -6332,7 +6348,7 @@ function refreshLabels(){
   btnExport.textContent=T('💾 ওয়ার্ল্ড এক্সপোর্ট','💾 Export world');
   btnImport.textContent=T('📂 ওয়ার্ল্ড ইমপোর্ট','📂 Import world');
   btnDaily2.textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily gift & missions');
-  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7.3 · Developed by Md Foysal Alom';
+  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.8.0 · Developed by Md Foysal Alom';
   (function(){const f=document.querySelector('#title .foot'),b=document.querySelector('.lobBottom');if(f&&b&&f.parentNode!==b)b.appendChild(f);})();
   if($('stylePanel').style.display==='flex')renderStyle();
   if($('dailyPanel').style.display==='flex')renderDaily();
@@ -6342,6 +6358,218 @@ setInterval(()=>{const l=window.BH_LANG||'bn';if(l!==lastLang){lastLang=l;refres
 applyLook();refreshLabels();
 window.__v17={look,daily,applyLook,renderDaily,renderStyle,exportWorld,importWorld,setPhoto,missionProg,ensureMissions};
 })();
+
+/* ================= v1.8.0 QUEST TREE (2026-12-23) =================
+   Original advancement-style quest tree: 6 chapters, 30 quests,
+   parent prerequisites, real detection (stats / inventory / events,
+   retroactive where the save proves it), claimable one-time rewards.
+   State lives per world in batch3.quests {done,claimed,flags}. */
+function questNorm(q){q=q||{};return{done:q.done||{},claimed:q.claimed||{},flags:q.flags||{}};}
+function questSaveState(){return questNorm(G.quests);}
+G.quests=questNorm(G.quests);
+const Q_CHAPTERS=[
+ ['start','🌱 শুরু','🌱 Getting Started'],
+ ['mine','⛏️ খনি','⛏️ The Mines'],
+ ['survive','🏠 বেঁচে থাকা','🏠 Surviving'],
+ ['machine','⚡ যন্ত্র','⚡ Machines'],
+ ['adventure','🐉 অভিযান','🐉 Adventure'],
+ ['mastery','👑 ওস্তাদি','👑 Mastery']];
+/* [id, chapter, parent, bnName, enName, bnDesc, enDesc, cond, [[item,n]...], xp] */
+const QUEST_DEFS=[
+ ['wood','start',null,'প্রথম কাঠ','First Timber','একটা গাছের গুঁড়ি ভেঙে কাঠ নাও','Break a tree trunk and take the log','wood',[[B.BREAD,2]],3],
+ ['planks','start','wood','তক্তা বানাও','Make Planks','কাঠ দিয়ে তক্তা বা লাঠি বানাও','Turn wood into planks or sticks','planks',[[B.TORCH,4]],3],
+ ['table','start','planks','কারিগরের টেবিল','Crafting Table','একটা কারিগরের টেবিল বানাও','Craft a crafting table','table',[[B.STICK,4]],4],
+ ['woodtool','start','table','কাঠের হাতিয়ার','Wooden Tools','কাঠের পিক্যাক্স, কুড়াল বা তরোয়াল বানাও','Craft a wooden pickaxe, axe or sword','woodtool',[[B.APPLE,3]],4],
+ ['stonetool','start','woodtool','পাথরের হাতিয়ার','Stone Tools','পাথরের হাতিয়ার বানাও','Craft a stone tool','stonetool',[[B.TORCH,6],[B.BREAD,2]],6],
+ ['furnace','start','stonetool','চুলা জ্বালাও','Light the Furnace','একটা চুলা বানাও বা কিছু গলাও','Craft a furnace or smelt something','furnace',[[B.COAL,4]],6],
+ ['coal','mine','stonetool','কয়লা খুঁজো','Find Coal','কয়লা বা কাঠকয়লা জোগাড় করো','Get coal or charcoal','coal',[[B.TORCH,8]],5],
+ ['iron','mine','coal','লোহার খোঁজ','Iron Hunt','লোহার আকরিক বা লোহার পাত জোগাড় করো','Get iron ore or an iron ingot','iron',[[B.BREAD,3],[B.TORCH,4]],8],
+ ['gold','mine','iron','সোনার ঝিলিক','Golden Glint','সোনার আকরিক বা সোনার পাত জোগাড় করো','Get gold ore or a gold ingot','gold',[[B.JADE,4]],10],
+ ['diamond','mine','gold','হীরা!','Diamonds!','হীরার আকরিক বা হীরার হাতিয়ার/বর্ম পাও','Get diamond ore, a diamond tool or armour','diamond',[[B.JADE,8],[B.GOLDINGOT,2]],15],
+ ['gems','mine','diamond','রঙিন রত্ন','Coloured Gems','অ্যাজুর স্ফটিক আর জেড রত্ন দুটোই জোগাড় করো','Collect both an Azure Crystal and a Jade Gem','gems',[[B.ENCHBOOK,1]],15],
+ ['night','survive','wood','প্রথম রাত','First Night','প্রথম রাত পার করে দ্বিতীয় দিনে পৌঁছাও','Survive to day 2','night',[[B.BREAD,3],[B.TORCH,6]],8],
+ ['armor','survive','stonetool','বর্ম পরো','Suit Up','অন্তত দুই টুকরো বর্ম পরো','Wear at least two armour pieces','armor',[[B.IRONINGOT,3]],10],
+ ['farm','survive','planks','ফসল ফলাও','First Harvest','গম, গাজর বা আলু জোগাড় করো','Harvest wheat, carrots or potatoes','farm',[[B.BREAD,4],[B.SEEDS,4]],6],
+ ['tame','survive','night','বন্ধু বানাও','Make a Friend','নেকড়ে বা বিড়াল পোষ মানাও','Tame a wolf or a cat','tame',[[B.BONE,4],[B.RAWFISH,2]],10],
+ ['trade','survive','night','গ্রামের হাট','Village Market','গ্রামবাসীর সঙ্গে একবার কেনাবেচা করো','Trade with a villager once','trade',[[B.JADE,5]],8],
+ ['lever','machine','iron','লিভার টানো','Pull the Lever','স্পার্ক লিভার চালু করো','Switch on a Spark Lever','lever',[[B.SPARKWIRE,6]],8],
+ ['sparkdoor','machine','lever','যন্ত্রের দরজা','Machine Door','স্পার্ক শক্তিতে লোহার দরজা বা বাতি চালাও','Power an iron door or spark lamp','sparkdoor',[[B.IRONINGOT,4]],12],
+ ['piston','machine','sparkdoor','পিস্টন ঠেলা','Piston Push','পিস্টন চালু করে ব্লক ঠেলো','Power a piston','piston',[[B.REDSTONE,4]],12],
+ ['observer','machine','piston','পর্যবেক্ষক','The Watcher','স্পার্ক পর্যবেক্ষক বানাও বা চালাও','Craft or trigger a Spark Observer','observer',[[B.JADE,6]],15],
+ ['ember','adventure','iron','আগুনের জগৎ','Into the Ember Realm','পোর্টাল দিয়ে আগুনের জগতে যাও','Travel to the Ember Realm','ember',[[B.TONIC_EMBER,1],[B.BREAD,3]],15],
+ ['dragon','adventure','ember','ড্রাগন-বিজয়','Dragonfall','এম্বারউইং ড্রাগনকে হারাও','Defeat the Emberwing Dragon','dragon',[[B.JADE,16],[B.ENCHBOOK,1]],40],
+ ['raid','adventure','trade','গ্রামের রক্ষক','Village Guardian','গ্রামের রেইড ঠেকিয়ে জেতো','Win a village raid','raid',[[B.JADE,12]],25],
+ ['aurorakey','adventure','gems','অরোরা চাবি','The Aurora Key','অরোরা চাবি বানাও','Craft the Aurora Key','aurorakey',[[B.SKYSHARD,2]],20],
+ ['aurora','adventure','aurorakey','আকাশের দ্বীপ','Isles in the Sky','অরোরা দ্বীপে পৌঁছাও','Reach the Aurora Isles','aurora',[[B.JADE,10]],25],
+ ['warden','adventure','aurora','প্রহরীর পতন','Warden Down','অরোরা প্রহরীকে হারাও','Defeat the Aurora Warden','warden',[[B.JADE,24],[B.ENCHBOOK,2]],60],
+ ['glide','adventure','warden','ডানা মেলো','Take Flight','অরোরা ডানায় ভেসে চলো','Glide with the Aurora Wings','glide',[[B.FEATHER,8]],20],
+ ['enchant','mastery','iron','জাদুর ছোঁয়া','A Touch of Magic','কোনো হাতিয়ার বা বর্মে জাদু দাও','Enchant a tool or armour piece','enchant',[[B.AZURE,2]],15],
+ ['beacon','mastery','warden','হ্যাভেনের আলো','Light of Haven','হ্যাভেন বীকন চালু করো','Activate a Haven Beacon','beacon',[[B.JADE,20]],40],
+ ['photo','mastery','wood','স্মৃতি ধরে রাখো','Capture the Moment','ফটো মোডে একটা ছবি তোলো','Take a photo in photo mode','photo',[[B.CAKE,1]],5]];
+const QUEST_BY_ID={};QUEST_DEFS.forEach(q=>QUEST_BY_ID[q[0]]=q);
+function questCtx(){
+ if(G.playing)return{stats:G.stats||{},inv:G.inv||{},day:G.day||1,level:G.level||0,
+   armorPieces:G.armorPieces||{},armor:G.armor||0,ench:G.ench||{},ench2:G.ench2||{},
+   gotWood:!!G.gotWood,ember:!!G._visitedEmber,aurora:!!G._visitedAurora,
+   warden:!!G._wardenDown,glided:!!G._glided,beacon:!!G._beaconOn,
+   tamed:(typeof mobs!=='undefined'&&mobs.some(m=>m.tamed))};
+ const sd=(typeof saveData!=='undefined'&&saveData)?saveData:null,b3=(sd&&sd.batch3)||{},pl=(sd&&sd.player)||{};
+ return{stats:b3.stats||{},inv:pl.inv||{},day:(sd&&sd.day)||1,level:pl.level||0,
+   armorPieces:pl.armorPieces||{},armor:pl.armor||0,ench:pl.ench||{},ench2:b3.ench2||{},
+   gotWood:!!pl.gotWood,ember:!!b3.visitedEmber,aurora:!!b3.visitedAurora,
+   warden:!!b3.wardenDown,glided:!!b3.glided,beacon:!!b3.beaconOn,tamed:false};
+}
+function questState(){
+ if(G.playing){G.quests=questNorm(G.quests);return G.quests;}
+ if(typeof saveData!=='undefined'&&saveData){saveData.batch3=saveData.batch3||{};saveData.batch3.quests=questNorm(saveData.batch3.quests);return saveData.batch3.quests;}
+ return questNorm(null);
+}
+function questCond(key,c,st){
+ const has=(...ids)=>ids.some(id=>(c.inv[id]||0)>0),fl=k=>!!st.flags[k];
+ switch(key){
+  case 'wood':return c.gotWood||has(B.LOG,B.PLANKS,B.SKYLOG);
+  case 'planks':return has(B.PLANKS,B.STICK,B.TABLE,B.WPICK,B.WAXE,B.SWORD)||fl('craft_'+B.PLANKS)||fl('craft_'+B.STICK);
+  case 'table':return has(B.TABLE)||fl('craft_'+B.TABLE)||(c.stats.crafts||0)>=3;
+  case 'woodtool':return has(B.WPICK,B.WAXE,B.SWORD,B.WHOE,B.WSHOVEL)||fl('craft_'+B.WPICK)||fl('craft_'+B.WAXE)||fl('craft_'+B.SWORD);
+  case 'stonetool':return has(B.SPICK,B.SAXE,B.SSWORD,B.SHOE,B.SSHOVEL)||fl('craft_'+B.SPICK)||fl('craft_'+B.SAXE)||fl('craft_'+B.SSWORD);
+  case 'furnace':return has(B.FURNACE,B.IRONINGOT,B.GOLDINGOT,B.CHARCOAL)||fl('craft_'+B.FURNACE);
+  case 'coal':return has(B.COAL,B.CHARCOAL);
+  case 'iron':return has(B.IRON,B.IRONINGOT,B.IPICK,B.IAXE,B.ISWORD)||fl('craft_'+B.IPICK);
+  case 'gold':return has(B.GOLD,B.GOLDINGOT,B.NGOLD);
+  case 'diamond':return has(B.DIAMOND,B.DPICK,B.DAXE,B.DSWORD,B.ARM_DIAMOND,B.HELM_D,B.CHEST_D,B.LEGS_D,B.BOOTS_D);
+  case 'gems':return has(B.AZURE,B.AZURE_ORE)&&has(B.JADE,B.JADE_ORE);
+  case 'night':return c.day>=2;
+  case 'armor':return Object.keys(c.armorPieces).filter(k=>c.armorPieces[k]).length>=2||!!c.armor;
+  case 'farm':return has(B.WHEAT,B.CARROT,B.POTATO);
+  case 'tame':return fl('tamed')||c.tamed;
+  case 'trade':return fl('traded')||(c.stats.trades||0)>=1;
+  case 'lever':return fl('leverOn');
+  case 'sparkdoor':return fl('sparkdoor')||has(B.IRONDOOR)&&fl('leverOn');
+  case 'piston':return fl('pistonOn')||has(B.PISTON,B.STICKYPISTON)&&fl('leverOn');
+  case 'observer':return fl('observer')||has(B.OBSERVER)||fl('craft_'+B.OBSERVER);
+  case 'ember':return c.ember;
+  case 'dragon':return fl('dragonDown')||(c.stats.bosses||0)>=2||((c.stats.bosses||0)>=1&&c.ember&&!c.warden);
+  case 'raid':return (c.stats.raidsWon||0)>=1;
+  case 'aurorakey':return has(B.AURORAKEY)||fl('craft_'+B.AURORAKEY)||c.aurora;
+  case 'aurora':return c.aurora;
+  case 'warden':return c.warden;
+  case 'glide':return c.glided;
+  case 'enchant':return Object.values(c.ench).some(v=>v>0)||Object.values(c.ench2).some(o=>o&&Object.values(o).some(v=>v>0));
+  case 'beacon':return c.beacon;
+  case 'photo':return fl('photo');
+ }
+ return false;
+}
+function questPersistLobby(){
+ if(G.playing){markSaveDirty();return;}
+ if(typeof saveData!=='undefined'&&saveData&&typeof idbPut==='function'){
+   idbPut(saveData,saveData._id||(typeof previewWorldId!=='undefined'&&previewWorldId)||'main').catch(()=>{});
+ }
+}
+function questCheck(announce){
+ const st=questState(),c=questCtx();let changed=true,newOnes=[];
+ // powered-device flags from placed ON blocks in edits (real state, retroactive)
+ try{if(G.playing&&typeof edits!=='undefined'&&edits){for(const v of edits.values()){
+   if(v===B.IRONDOOR_OPEN||v===B.SPARKLAMP_ON)st.flags.sparkdoor=1;
+   if(v===B.OBSERVER_ON)st.flags.observer=1;
+   if(v===B.PISTON_ON||v===B.STICKY_ON)st.flags.pistonOn=1;
+ }}}catch(e){}
+ while(changed){changed=false;
+  for(const q of QUEST_DEFS){
+   if(st.done[q[0]])continue;
+   if(q[2]&&!st.done[q[2]])continue;
+   if(questCond(q[7],c,st)){st.done[q[0]]=Date.now();newOnes.push(q);changed=true;}
+  }
+ }
+ if(newOnes.length){
+   questPersistLobby();
+   if(announce&&G.playing){
+     const bn=isBn();
+     if(newOnes.length<=2)for(const q of newOnes)toast((bn?'🌳 মিশন সম্পূর্ণ: ':'🌳 Quest complete: ')+(bn?q[3]:q[4])+(bn?' — পুরস্কার নিতে মিশন প্যানেল খোলো!':' — open the quest panel to claim your reward!'),4600);
+     else toast(bn?('🌳 '+newOnes.length+'টা মিশন সম্পূর্ণ! পুরস্কার নিতে মিশন প্যানেল খোলো'):('🌳 '+newOnes.length+' quests complete! Open the quest panel to claim rewards'),4600);
+     SFX.level();
+   }
+   if($('achPanel').style.display==='flex')renderAchPanel();
+ }
+ return newOnes;
+}
+window.__questFlag=function(k){const st=questState();if(!st.flags[k]){st.flags[k]=1;questPersistLobby();}questCheck(true);};
+function questRewardTxt(q,bn){
+ return q[8].map(([id,n])=>itemName(id)+' ×'+n).join(' + ')+' + '+q[9]+' XP';
+}
+function questClaim(id){
+ const st=questState(),q=QUEST_BY_ID[id];
+ if(!q||!st.done[id]||st.claimed[id])return false;
+ st.claimed[id]=Date.now();
+ if(G.playing){
+   for(const [iid,n] of q[8]){G.inv[iid]=(G.inv[iid]||0)+n;if(typeof ensureHotbar==='function')ensureHotbar(iid,false);}
+   addXP(q[9]);markSaveDirty();updateHUD();if(typeof refreshHand==='function')refreshHand();
+   if(typeof saveGame==='function')saveGame(true);
+ }else if(typeof saveData!=='undefined'&&saveData&&saveData.player){
+   const pl=saveData.player;pl.inv=pl.inv||{};
+   for(const [iid,n] of q[8])pl.inv[iid]=(pl.inv[iid]||0)+n;
+   pl.xp=(pl.xp||0)+q[9];const need=(pl.level||0)*10+10;
+   if(pl.xp>=need){pl.xp-=need;pl.level=(pl.level||0)+1;}
+   questPersistLobby();
+ }else return false;
+ SFX.level();
+ toast((isBn()?'🎁 পুরস্কার পেলে: ':'🎁 Reward claimed: ')+questRewardTxt(q,isBn()),4200);
+ renderAchPanel();
+ return true;
+}
+let questTab='quests';
+function questRenderInto(el,bn){
+ const st=questState();
+ const doneN=QUEST_DEFS.filter(q=>st.done[q[0]]).length;
+ const claimN=QUEST_DEFS.filter(q=>st.done[q[0]]&&!st.claimed[q[0]]).length;
+ const pct=Math.round(doneN/QUEST_DEFS.length*100);
+ let h='<div class="sub">'+(bn?('মিশন সম্পূর্ণ: '+doneN+'/'+QUEST_DEFS.length+' ('+pct+'%)'+(claimN?(' • 🎁 '+claimN+'টা পুরস্কার নেওয়া বাকি'):'')):('Quests complete: '+doneN+'/'+QUEST_DEFS.length+' ('+pct+'%)'+(claimN?(' • 🎁 '+claimN+' reward(s) to claim'):'')))+'</div>'
+  +'<div id="questProg"><i style="width:'+pct+'%"></i></div>';
+ for(const [cid,cbn,cen] of Q_CHAPTERS){
+   h+='<div class="qChapter">'+(bn?cbn:cen)+'</div>';
+   for(const q of QUEST_DEFS.filter(x=>x[1]===cid)){
+     const done=!!st.done[q[0]],claimed=!!st.claimed[q[0]],locked=q[2]&&!st.done[q[2]];
+     const depth=q[2]?18:0;
+     h+='<div class="qCard '+(done?'done':'open')+(claimed?' claimed':'')+'" style="margin-left:'+depth+'px">'
+       +'<b>'+(claimed?'✅ ':done?'🎁 ':locked?'🔒 ':'🌿 ')+(bn?q[3]:q[4])+'</b>'
+       +'<span class="qd">'+(bn?q[5]:q[6])+(locked?(' — '+(bn?'আগে শেষ করো: ':'Finish first: ')+(bn?QUEST_BY_ID[q[2]][3]:QUEST_BY_ID[q[2]][4])):'')+'</span>'
+       +'<span class="qr">'+(bn?'পুরস্কার: ':'Reward: ')+questRewardTxt(q,bn)+'</span>'
+       +(done&&!claimed?'<button class="qclaim" data-quest-claim="'+q[0]+'">'+(bn?'🎁 পুরস্কার নাও':'🎁 Claim reward')+'</button>':'')
+       +(claimed?'<span class="qd">'+(bn?'পুরস্কার নেওয়া হয়েছে ✔':'Reward claimed ✔')+'</span>':'')
+       +'</div>';
+   }
+ }
+ el.innerHTML=h;
+ el.querySelectorAll('[data-quest-claim]').forEach(b=>b.addEventListener('click',()=>{SFX.click();questClaim(b.dataset.questClaim);}));
+}
+const _renderAchPanel=renderAchPanel;
+renderAchPanel=function(){
+ _renderAchPanel();
+ const bn=isBn(),panel=$('achPanel').querySelector('.box');
+ $('achTitle').textContent=bn?'🌳 মিশন ও অর্জন':'🌳 Quests & Achievements';
+ let tabs=$('questTabs');
+ if(!tabs){
+   tabs=document.createElement('div');tabs.id='questTabs';
+   tabs.innerHTML='<button data-qtab="quests"></button><button data-qtab="ach"></button><button data-qtab="stats"></button>';
+   $('achSub').after(tabs);
+   const qd=document.createElement('div');qd.id='questTree';tabs.after(qd);
+   tabs.querySelectorAll('[data-qtab]').forEach(b=>b.addEventListener('click',()=>{questTab=b.dataset.qtab;SFX.click();renderAchPanel();}));
+ }
+ tabs.querySelector('[data-qtab="quests"]').textContent=bn?'🌳 মিশন-গাছ':'🌳 Quest tree';
+ tabs.querySelector('[data-qtab="ach"]').textContent=bn?'🏅 অর্জন':'🏅 Achievements';
+ tabs.querySelector('[data-qtab="stats"]').textContent=bn?'📊 হিসাব':'📊 Statistics';
+ tabs.querySelectorAll('[data-qtab]').forEach(b=>b.classList.toggle('on',b.dataset.qtab===questTab));
+ questCheck(false);
+ const showQ=questTab==='quests',showA=questTab==='ach',showS=questTab==='stats';
+ $('questTree').style.display=showQ?'block':'none';
+ $('achSec').style.display=showA?'block':'none';$('achGrid').style.display=showA?'grid':'none';
+ $('statSec').style.display=showS?'block':'none';$('statGrid').style.display=showS?'grid':'none';
+ $('achSub').textContent=showQ?(bn?'ধাপে ধাপে মিশন শেষ করো, প্রতিটার পুরস্কার নাও। আগের খেলার কাজও হিসেবে ধরা হয়েছে।':'Finish quests step by step and claim each reward. Your earlier progress counts too.')
+   :(bn?'তোমার আসল খেলার হিসাব — অর্জন আনলক হলে সবুজ হবে।':'Your real play record — achievements turn green when unlocked.');
+ if(showQ)questRenderInto($('questTree'),bn);
+};
+setInterval(()=>{if(G.playing)questCheck(true);},1500);
+window.__quests={defs:QUEST_DEFS,check:questCheck,claim:questClaim,state:questState,render:renderAchPanel};
 
 </script>
 </body>

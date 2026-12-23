@@ -33,7 +33,7 @@ Full Bangla + English UI, works offline, and the Android APK is only ~700 KB.
 
 ## 📦 Version
 
-Current: **v1.7.3** — fully playable in phone portrait AND landscape (rotate any time), — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
+Current: **v1.8.0** — fully playable in phone portrait AND landscape (rotate any time), — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
 mineshafts/dungeons, observer/repeater, sneak & critical hits, calmer rain.
 
 ## ℹ️ About
@@ -46,6 +46,10 @@ Single-file HTML5 (`play.html`), no external requests, saves stay on your device
 
 ## v1.7
 Character customization, daily rewards/missions, save export/import (.bhworld), snow/volcano biomes, elephants/tigers, photo mode, graphics/sound polish.
+
+## v1.8.0
+
+Quest tree: 30 quests in 6 chapters (Getting Started, The Mines, Surviving, Machines, Adventure, Mastery) with prerequisites and claimable one-time rewards (items + XP). Real detection from stats/inventory/events, retroactive credit from existing saves, per-world persistence, Bangla + English. Lobby card renamed "🌳 মিশন ও অর্জন" with tabs: quest tree / achievements / statistics.
 
 ## v1.7.3
 
