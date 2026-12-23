@@ -507,7 +507,7 @@ canvas{display:block;touch-action:none}
   .lobBottom .bigPlay{flex:0 0 46%;width:auto;min-height:60px;font-size:25px}
 }
 
-/* ---------- v1.7.2 lobby/customize fixes (Md phone screenshots 2026-12-23) ---------- */
+/* ---------- v1.7.3: duplicate lobby Settings+language removed (both in top-right gear Settings); v1.7.2 lobby/customize fixes (Md phone screenshots 2026-12-23) ---------- */
 .lobCol{align-items:stretch}
 .lobCol .lobBtn{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;line-height:1.2}
 #title .lobBottom{flex-wrap:wrap}
@@ -558,8 +558,6 @@ canvas{display:block;touch-action:none}
       <div class="lobCol">
         <button class="lobBtn" id="btnLobbyWorlds">🌍 ওয়ার্ল্ডসমূহ</button>
         <button class="lobBtn" id="btnHow">কীভাবে খেলবে?</button>
-        <button class="lobBtn" id="btnLobbySettings">⚙️ সেটিংস</button>
-        <button class="lobBtn" id="btnLang">🌐 English</button>
       </div>
       <div class="lobCenter" id="lobCenter">
         <div id="lobShadow"></div>
@@ -602,7 +600,7 @@ canvas{display:block;touch-action:none}
     <div class="help" id="howBox"></div>
     <div class="navRow"><button class="mcbtn" id="btnBackHow">← ফিরে যাও</button></div>
   </div>
-  <div class="foot"><span>Blockhaven v1.7.2 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
+  <div class="foot"><span>Blockhaven v1.7.3 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
 </div>
 <div id="rotHint"><span>📱 কাত করলে বড় স্ক্রিন পাবে · Rotate for a wider view</span><button class="mcbtn" id="btnRotateAnyway" aria-label="Dismiss">✕</button></div>
 
@@ -5747,7 +5745,6 @@ function updateLobby(){
 }
 window.__updateLobby=updateLobby;
 $('btnLobbyWorlds').addEventListener('click',()=>{SFX.click();showScreen('Worlds');});
-$('btnLobbySettings').addEventListener('click',()=>{SFX.click();const g=$('btnGear');if(g)g.click();});
 $('btnPlay').addEventListener('click',()=>{SFX.click();showScreen('Worlds');});
 const _lm=$('btnLobbyMode');if(_lm)_lm.addEventListener('click',()=>{SFX.click();showScreen('Worlds');});
 $('btnCreateWorld').addEventListener('click',()=>startGame(false));
@@ -5865,7 +5862,7 @@ function applyLang(){
   set('setLangL',lang==='bn'?'🌐 ভাষা':'🌐 Language');set('btnCloseSettings',lang==='bn'?'বন্ধ করো':'Close');
   document.querySelectorAll('#langSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
   set('lblWorld',s.world);set('lblSeed',s.seed);
-  set('btnHow',s.how);set('footNote',s.foot);set('questTitle',s.quest);set('btnLang',s.lang);
+  set('btnHow',s.how);set('footNote',s.foot);set('questTitle',s.quest);
   var h=$('howBox');if(h)h.innerHTML=s.help;
   try{renderWorldList();}catch(e){}
   try{var on=document.querySelector('#modeSeg button.on');if(on)setModeSel(on.dataset.mode);}catch(e){}
@@ -5874,10 +5871,9 @@ function applyLang(){
   store('bh_lang2',lang);
   if(window.__locStatic)window.__locStatic(lang==='bn');
   set('btnLobbyWorlds',lang==='bn'?'🌍 ওয়ার্ল্ডসমূহ':'🌍 Worlds');
-  set('btnLobbySettings',lang==='bn'?'⚙️ সেটিংস':'⚙️ Settings');set('btnLobbyAch',lang==='bn'?'🏆 অর্জন ও হিসাব':'🏆 Achievements & stats');
+set('btnLobbyAch',lang==='bn'?'🏆 অর্জন ও হিসাব':'🏆 Achievements & stats');
   if(window.__updateLobby)window.__updateLobby();
 }
-if($('btnLang'))$('btnLang').addEventListener('click',function(){lang=(lang==='en'?'bn':'en');applyLang();renderQuest(true);});
 document.querySelectorAll('#langSeg button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;applyLang();renderQuest(true);});});
 applyLang();
 
@@ -6336,7 +6332,7 @@ function refreshLabels(){
   btnExport.textContent=T('💾 ওয়ার্ল্ড এক্সপোর্ট','💾 Export world');
   btnImport.textContent=T('📂 ওয়ার্ল্ড ইমপোর্ট','📂 Import world');
   btnDaily2.textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily gift & missions');
-  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7.2 · Developed by Md Foysal Alom';
+  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7.3 · Developed by Md Foysal Alom';
   (function(){const f=document.querySelector('#title .foot'),b=document.querySelector('.lobBottom');if(f&&b&&f.parentNode!==b)b.appendChild(f);})();
   if($('stylePanel').style.display==='flex')renderStyle();
   if($('dailyPanel').style.display==='flex')renderDaily();
