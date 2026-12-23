@@ -503,7 +503,7 @@ canvas{display:block;touch-action:none}
     <div class="help" id="howBox"></div>
     <div class="navRow"><button class="mcbtn" id="btnBackHow">← ফিরে যাও</button></div>
   </div>
-  <div class="foot"><span>Blockhaven v1.6 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
+  <div class="foot"><span>Blockhaven v1.7 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
 </div>
 <div id="rotHint"><span>📱 কাত করলে বড় স্ক্রিন পাবে · Rotate for a wider view</span><button class="mcbtn" id="btnRotateAnyway" aria-label="Dismiss">✕</button></div>
 
@@ -5862,6 +5862,376 @@ setInterval(function(){
 },600);
 renderQuest(true);
 })();
+</script>
+<script>
+/* ================= v1.7 (Md approved all six groups, 2026-12-23) ================= */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const bn=()=>isBn();
+const T=(b,e)=>bn()?b:e;
+/* ---- new blocks/items ---- */
+B.SNOWBLOCK=235;B.BASALT=236;B.ICE=237;B.IVORY=238;B.TIGERHIDE=239;
+NAMES[B.SNOWBLOCK]='Snow Block';NAMES[B.BASALT]='Basalt';NAMES[B.ICE]='Ice';NAMES[B.IVORY]='Ivory';NAMES[B.TIGERHIDE]='Tiger Hide';
+NAMES_BN[B.SNOWBLOCK]='তুষার ব্লক';NAMES_BN[B.BASALT]='ব্যাসল্ট পাথর';NAMES_BN[B.ICE]='বরফ';NAMES_BN[B.IVORY]='হাতির দাঁত';NAMES_BN[B.TIGERHIDE]='বাঘের চামড়া';
+HARD[B.SNOWBLOCK]=.4;HARD[B.BASALT]=2.2;HARD[B.ICE]=.5;DROP[B.ICE]=0;DROP[B.SNOWBLOCK]=B.SNOWBLOCK;DROP[B.BASALT]=B.BASALT;
+NEWBLOCKS.push(B.SNOWBLOCK,B.BASALT,B.ICE);
+const _blockTiles=blockTiles;
+blockTiles=function(id){
+  if(id===B.SNOWBLOCK)return[TILE.snow_top,TILE.snow_top,TILE.snow_top];
+  if(id===B.BASALT)return[TILE.obsidian,TILE.stone,TILE.obsidian];
+  if(id===B.ICE)return[TILE.glass_b,TILE.glass_b,TILE.glass_b];
+  return _blockTiles(id);
+};
+if(typeof TILE_CACHE!=='undefined'){delete TILE_CACHE[B.SNOWBLOCK];delete TILE_CACHE[B.BASALT];delete TILE_CACHE[B.ICE];}
+
+/* ---- CSS + DOM ---- */
+const css=document.createElement('style');css.textContent=`
+.v17Panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:90;padding:10px;box-sizing:border-box}
+.v17Box{background:#e8e8e8;color:#222;border:4px solid #111;border-radius:14px;max-width:min(96vw,620px);width:100%;max-height:92vh;overflow:auto;padding:16px;box-sizing:border-box;font-family:inherit}
+.v17Box h2{margin:0 34px 8px 0}.v17X{float:right;background:none;border:none;color:#e02020;font-size:28px;font-weight:900;cursor:pointer}
+.v17Row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.v17Sw{width:44px;height:44px;border:3px solid #333;border-radius:10px;cursor:pointer}.v17Sw.on{outline:4px solid #57d93d}
+.v17Opt{color:#222;padding:9px 12px;border:3px solid #222;border-radius:10px;background:#fff;font-weight:700;cursor:pointer}.v17Opt.on{background:#7ac74f;color:#fff}
+.v17Card{background:#fff;border:3px solid #bbb;border-radius:12px;padding:10px;margin:8px 0}
+body.photoMode #hud,body.photoMode #touchUI,body.photoMode #title,body.photoMode #quest{display:none!important}
+#photoBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;display:none;gap:8px}
+body.photoMode #photoBar{display:flex}
+@media (orientation:portrait){.v17Box{max-height:94vh}.lobCol .lobBtn{font-size:15px}}`;
+document.head.appendChild(css);
+function mkPanel(id,html){const d=document.createElement('div');d.className='v17Panel';d.id=id;d.innerHTML='<div class="v17Box"><button class="v17X" data-v17close="'+id+'">✕</button>'+html+'</div>';document.body.appendChild(d);return d;}
+mkPanel('stylePanel','<h2 id="v17StyleTitle"></h2><div id="v17StyleBody"></div>');
+mkPanel('dailyPanel','<h2 id="v17DailyTitle"></h2><div id="v17DailyBody"></div>');
+const photoBar=document.createElement('div');photoBar.id='photoBar';
+photoBar.innerHTML='<button class="mcbtn" id="btnSnap"></button><button class="mcbtn" id="btnPhotoExit"></button>';
+document.body.appendChild(photoBar);
+document.addEventListener('click',e=>{const c=e.target&&e.target.dataset&&e.target.dataset.v17close;if(c)$(c).style.display='none';});
+function addBtn(parent,id,label,cls){const b=document.createElement('button');b.id=id;b.className=cls||'lobBtn';b.textContent=label;parent.appendChild(b);return b;}
+const lobCol=document.querySelector('.lobCol');
+const btnStyle=addBtn(lobCol,'btnLobbyStyle','🎨 সাজ');
+const btnDaily=addBtn(lobCol,'btnLobbyDaily','🎁 প্রতিদিনের উপহার');
+const pauseBox=document.querySelector('#pausePanel .box');
+function pauseBtn(id){const b=document.createElement('button');b.className='mcbtn';b.id=id;b.style.cssText='width:100%;margin-bottom:8px';pauseBox.insertBefore(b,$('btnQuit'));return b;}
+const btnPhoto=pauseBtn('btnPhoto'),btnExport=pauseBtn('btnExport'),btnImport=pauseBtn('btnImport'),btnDaily2=pauseBtn('btnDaily2');
+const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='.bhworld,.json,application/json';fileIn.style.display='none';document.body.appendChild(fileIn);
+
+/* ---- 2. character customization ---- */
+const OUTFITS=['#5b3df0','#2e9e5b','#d64545','#2e7fd9','#e08a1e','#222831','#e8e4da','#c74f9e'];
+const HAIRC=['#5b3df0','#2b1a10','#111111','#8a5a2b','#d9d9d9','#2e9e5b','#d64545','#2e7fd9'];
+const HATS=['none','cap','crown','horns','flower'];
+const HAIRS=['spiky','flat','long','mohawk'];
+let look={outfit:OUTFITS[0],hairColor:HAIRC[0],hat:'none',hair:'spiky'};
+try{Object.assign(look,JSON.parse(localStorage.getItem('bh_look')||'{}'));}catch(e){}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,Math.round(r*f));g=Math.min(255,Math.round(g*f));b=Math.min(255,Math.round(b*f));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+function applyLook(){
+  try{localStorage.setItem('bh_look',JSON.stringify(look));}catch(e){}
+  const svg=$('mascot');if(!svg)return;const R=svg.querySelectorAll(':scope > rect');
+  // rect order: face,hairTop,hairL,hairR,eyes..,mouth,scarf,torso,stripe,armL,armR,cuffL,cuffR,torch...
+  if(R[1])R[1].setAttribute('fill',look.hairColor);
+  const sideH=look.hair==='long'?30:(look.hair==='flat'?8:20);
+  [R[2],R[3]].forEach(r=>{if(r){r.setAttribute('fill',look.hairColor);r.setAttribute('height',sideH);r.style.display=look.hair==='mohawk'?'none':'';}});
+  if(R[1]){R[1].setAttribute('height',look.hair==='mohawk'?16:9);R[1].setAttribute('x',look.hair==='mohawk'?30:22);R[1].setAttribute('width',look.hair==='mohawk'?14:30);}
+  if(R[8])R[8].setAttribute('fill',look.outfit);
+  [R[10],R[11]].forEach(r=>{if(r)r.setAttribute('fill',shade(look.outfit,.78));});
+  let hat=svg.querySelector('#v17Hat');
+  if(!hat){hat=document.createElementNS('http://www.w3.org/2000/svg','g');hat.id='v17Hat';svg.appendChild(hat);}
+  const NS='http://www.w3.org/2000/svg';const rect=(x,y,w,h,f)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);hat.appendChild(r);};
+  hat.innerHTML='';
+  if(look.hat==='cap'){rect(18,0,38,8,shade(look.outfit,.9));rect(14,7,46,5,shade(look.outfit,.7));}
+  else if(look.hat==='crown'){rect(22,-2,30,9,'#f5d13d');rect(22,-8,6,7,'#f5d13d');rect(34,-9,6,8,'#f5d13d');rect(46,-8,6,7,'#f5d13d');rect(34,-1,6,5,'#d64545');}
+  else if(look.hat==='horns'){rect(14,-6,7,14,'#e8dcc8');rect(53,-6,7,14,'#e8dcc8');}
+  else if(look.hat==='flower'){rect(44,-4,10,10,'#ff7eb6');rect(47,-1,4,4,'#ffe27a');rect(20,2,8,8,'#ff7eb6');}
+  // in-game sleeve follows outfit
+  try{if(typeof handGrp!=='undefined'&&handGrp&&handGrp.children[0])handGrp.children[0].material.color.set(look.outfit);}catch(e){}
+}
+function renderStyle(){
+  $('v17StyleTitle').textContent=T('🎨 চরিত্র সাজাও','🎨 Style your character');
+  const sw=(key,cols)=>'<div class="v17Row">'+cols.map(c=>'<button class="v17Sw'+(look[key]===c?' on':'')+'" data-look="'+key+'" data-val="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>').join('')+'</div>';
+  const opts=(key,vals,labels)=>'<div class="v17Row">'+vals.map((v,i)=>'<button class="v17Opt'+(look[key]===v?' on':'')+'" data-look="'+key+'" data-val="'+v+'">'+labels[i]+'</button>').join('')+'</div>';
+  $('v17StyleBody').innerHTML=
+   '<b>'+T('পোশাকের রং','Outfit colour')+'</b>'+sw('outfit',OUTFITS)+
+   '<b>'+T('চুলের রং','Hair colour')+'</b>'+sw('hairColor',HAIRC)+
+   '<b>'+T('চুলের ধরন','Hair style')+'</b>'+opts('hair',HAIRS,bn()?['খাড়া','সোজা','লম্বা','মোহক']:['Spiky','Flat','Long','Mohawk'])+
+   '<b>'+T('টুপি','Hat')+'</b>'+opts('hat',HATS,bn()?['নেই','ক্যাপ','মুকুট','শিং','ফুল']:['None','Cap','Crown','Horns','Flower'])+
+   '<p>'+T('পছন্দ মনে থাকবে, লবি আর গেমের হাতে দেখা যাবে।','Saved automatically; shown in the lobby and on your in-game arm.')+'</p>';
+  $('v17StyleBody').querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{look[b.dataset.look]=b.dataset.val;applyLook();renderStyle();SFX.click();});
+}
+btnStyle.onclick=()=>{renderStyle();$('stylePanel').style.display='flex';SFX.click();};
+
+/* ---- 3. daily rewards + missions ---- */
+let daily={lastClaim:'',streak:0,missionDate:'',base:{},claimed:[]};
+try{Object.assign(daily,JSON.parse(localStorage.getItem('bh_daily')||'{}'));}catch(e){}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const saveDaily=()=>{try{localStorage.setItem('bh_daily',JSON.stringify(daily));}catch(e){}};
+const MISSIONS=[
+ {k:'blocksBroken',n:30,bn:'30টা ব্লক ভাঙো',en:'Break 30 blocks',reward:[B.BREAD,2]},
+ {k:'blocksPlaced',n:25,bn:'25টা ব্লক বসাও',en:'Place 25 blocks',reward:[B.TORCH,8]},
+ {k:'mobsKilled',n:5,bn:'5টা মব হারাও',en:'Defeat 5 mobs',reward:[B.JADE,2]},
+ {k:'crits',n:3,bn:'3টা ক্রিটিক্যাল আঘাত করো',en:'Land 3 critical hits',reward:[B.ARROW,10]},
+];
+function ensureMissions(){
+  const t=todayStr();
+  if(daily.missionDate!==t){daily.missionDate=t;daily.base=Object.assign({},(typeof G!=='undefined'&&G.stats)||{});daily.claimed=[];saveDaily();}
+}
+function missionProg(m){const cur=(typeof G!=='undefined'&&G.stats&&G.stats[m.k])||0;return Math.max(0,cur-(daily.base[m.k]||0));}
+function renderDaily(){
+  ensureMissions();
+  $('v17DailyTitle').textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily reward & missions');
+  const t=todayStr(),can=daily.lastClaim!==t,inWorld=typeof worldActive!=='undefined'&&worldActive;
+  let h='<div class="v17Card"><b>'+T('আজকের উপহার','Today\'s gift')+'</b> — '+(can?T('নেওয়ার জন্য তৈরি!','Ready to claim!'):T('আজ নেওয়া হয়ে গেছে, কাল আবার এসো।','Claimed today — come back tomorrow.'))+
+    '<br>'+T('ধারাবাহিক দিন','Streak')+': '+(daily.streak||0)+' 🔥<br>'+
+    '<button class="mcbtn" id="v17Claim" '+(can&&inWorld?'':'disabled style="opacity:.5"')+'>'+T('🎁 উপহার নাও','🎁 Claim gift')+'</button>'+
+    (inWorld?'':'<br><small>'+T('উপহার নিতে আগে একটা ওয়ার্ল্ডে ঢোকো।','Enter a world first to claim.')+'</small>')+'</div>';
+  h+='<b>'+T('আজকের মিশন','Today\'s missions')+'</b>';
+  MISSIONS.forEach((m,i)=>{const p=Math.min(m.n,missionProg(m)),done=p>=m.n,got=daily.claimed.includes(i);
+    h+='<div class="v17Card">'+(bn()?m.bn:m.en)+' — '+p+' / '+m.n+'<br>'+T('পুরস্কার','Reward')+': '+itemName(m.reward[0])+' ×'+m.reward[1]+
+    ' <button class="mcbtn" data-mission="'+i+'" '+(done&&!got&&inWorld?'':'disabled style="opacity:.5"')+'>'+(got?T('✅ নেওয়া হয়েছে','✅ Claimed'):T('পুরস্কার নাও','Claim'))+'</button></div>';});
+  $('v17DailyBody').innerHTML=h;
+  const cl=$('v17Claim');if(cl)cl.onclick=()=>{
+    if(daily.lastClaim===todayStr()||!worldActive)return;
+    const y=new Date(Date.now()-864e5),ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+    daily.streak=(daily.lastClaim===ys)?(daily.streak||0)+1:1;daily.lastClaim=todayStr();saveDaily();
+    give(B.BREAD,2);give(B.TORCH,4);if(daily.streak%7===0)give(B.JADE,3);addXP(5);SFX.level();updateHUD();
+    toast(T('🎁 প্রতিদিনের উপহার পেলে! ধারাবাহিক '+daily.streak+' দিন','🎁 Daily gift claimed! Streak '+daily.streak+' day(s)'),3600);renderDaily();
+  };
+  $('v17DailyBody').querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.mission,m=MISSIONS[i];
+    if(daily.claimed.includes(i)||missionProg(m)<m.n||!worldActive)return;
+    daily.claimed.push(i);saveDaily();give(m.reward[0],m.reward[1]);addXP(3);SFX.level();updateHUD();
+    toast(T('🏆 মিশন শেষ! ','🏆 Mission complete! ')+itemName(m.reward[0])+' ×'+m.reward[1],3600);renderDaily();
+  });
+}
+const openDaily=()=>{renderDaily();$('dailyPanel').style.display='flex';SFX.click();};
+btnDaily.onclick=openDaily;btnDaily2.onclick=openDaily;
+
+/* ---- 4. save export / import ---- */
+function typedToPlain(o){
+  if(o&&ArrayBuffer.isView(o))return{__typed:o.constructor.name,data:Array.from(o)};
+  if(Array.isArray(o))return o.map(typedToPlain);
+  if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=typedToPlain(o[k]);return r;}
+  return o;
+}
+function plainToTyped(o){
+  if(o&&o.__typed&&Array.isArray(o.data)){const C={Uint8Array,Uint16Array,Int16Array,Int32Array,Float32Array}[o.__typed];if(C)return new C(o.data);}
+  if(Array.isArray(o))return o.map(plainToTyped);
+  if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=plainToTyped(o[k]);return r;}
+  return o;
+}
+async function exportWorld(){
+  try{
+    if(typeof worldActive!=='undefined'&&worldActive)await saveGame(true);
+    const rec=saveData;if(!rec||!rec.player){toast(T('আগে একটা ওয়ার্ল্ড বানাও','Create a world first'));return;}
+    const payload={magic:'BLOCKHAVEN_WORLD',version:1,exportedAt:new Date().toISOString(),world:typedToPlain(rec)};
+    const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+    const name=(rec.name||'blockhaven').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.bhworld';
+    const file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Blockhaven world'});}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+    toast(T('💾 ওয়ার্ল্ড ফাইল তৈরি: ','💾 World file ready: ')+name,3600);
+  }catch(e){if(e&&e.name!=='AbortError')toast(T('⚠ এক্সপোর্ট হয়নি','⚠ Export failed'));}
+}
+async function importWorld(file){
+  try{
+    if(file.size>30*1024*1024)throw new Error('too big');
+    const payload=JSON.parse(await file.text());
+    if(!payload||payload.magic!=='BLOCKHAVEN_WORLD'||!payload.world||!payload.world.player||typeof payload.world.seed!=='number')throw new Error('bad file');
+    const rec=plainToTyped(payload.world);
+    const targetId=(typeof currentWorldId!=='undefined'&&currentWorldId)||'main';
+    const msg=bn()?('“'+(rec.name||'ওয়ার্ল্ড')+'” আমদানি করলে বর্তমান ওয়ার্ল্ডের সেভ বদলে যাবে। নিশ্চিত?'):('Importing "'+(rec.name||'world')+'" will replace the current world save. Continue?');
+    if(!confirm(msg))return;
+    rec._id=targetId;await idbPut(rec,targetId);
+    toast(T('✅ ওয়ার্ল্ড আমদানি হয়েছে, আবার চালু হচ্ছে…','✅ World imported, reloading…'),3000);
+    setTimeout(()=>location.reload(),700);
+  }catch(e){toast(T('⚠ এই ফাইলটা Blockhaven ওয়ার্ল্ড নয়','⚠ Not a valid Blockhaven world file'),3600);}
+}
+btnExport.onclick=exportWorld;
+btnImport.onclick=()=>fileIn.click();
+fileIn.onchange=()=>{if(fileIn.files&&fileIn.files[0])importWorld(fileIn.files[0]);fileIn.value='';};
+
+/* ---- 6. photo mode ---- */
+function setPhoto(on){
+  document.body.classList.toggle('photoMode',!!on);
+  $('btnSnap').textContent=T('📸 ছবি তোলো','📸 Take photo');
+  $('btnPhotoExit').textContent=T('✕ বের হও','✕ Exit');
+  if(on){const p=$('pausePanel');if(p)p.style.display='none';if(typeof G!=='undefined')G.paused=false;}
+}
+btnPhoto.onclick=()=>setPhoto(true);
+$('btnPhotoExit').onclick=()=>setPhoto(false);
+$('btnSnap').onclick=async()=>{
+  try{
+    renderer.render(scene,camera);
+    const url=renderer.domElement.toDataURL('image/png');
+    const blob=await (await fetch(url)).blob();
+    const file=new File([blob],'blockhaven-photo.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Blockhaven'});
+    else{const a=document.createElement('a');a.href=url;a.download='blockhaven-photo.png';a.click();}
+    toast(T('📸 ছবি তৈরি!','📸 Photo saved!'));
+  }catch(e){if(e&&e.name!=='AbortError')toast(T('⚠ ছবি তোলা যায়নি','⚠ Photo failed'));}
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('photoMode'))setPhoto(false);});
+
+/* ---- 5. volcano + snow dressing, elephant + tiger ---- */
+const _biomeAt=biomeAt;
+biomeAt=function(x,z){
+  const v=fbm(x/620+91,z/620+91,SEED+707,2);
+  if(v>.82)return 'volcano';
+  return _biomeAt(x,z);
+};
+const _genChunk=genChunk;
+genChunk=function(cx,cz){
+  const data=_genChunk(cx,cz);
+  if(typeof G!=='undefined'&&G.dim!=='overworld')return data;
+  const em=edits.get(ckey(cx,cz));
+  const set=(lx,y,lz,id)=>{if(y<1||y>=WH)return;const i=widx(lx,y,lz);if(em&&em.has(i))return;data[i]=id;};
+  const get=(lx,y,lz)=>(y<0||y>=WH)?0:data[widx(lx,y,lz)];
+  for(let lx=0;lx<16;lx++)for(let lz=0;lz<16;lz++){
+    const wx=cx*16+lx,wz=cz*16+lz,h=heightAt(wx,wz),bio=biomeAt(wx,wz);
+    if(bio==='volcano'&&h>SEA){
+      const top=get(lx,h,lz);
+      if(top===B.GRASS||top===B.DIRT||top===B.SAND||top===B.SNOW){
+        const r=hash2(wx,wz,SEED+8080);
+        set(lx,h,lz,r<.55?B.BASALT:(r<.8?B.NETHERRACK:B.OBSIDIAN));
+        if(r>.985)set(lx,h+1,lz,B.GLOWSTONE);
+        if(get(lx,h+1,lz)===B.TALLGRASS||get(lx,h+1,lz)===B.FLOWER_R||get(lx,h+1,lz)===B.FLOWER_Y)set(lx,h+1,lz,B.AIR);
+      }
+      // lava pools in low volcano ground
+      if(h<=SEA+2&&hash2(Math.floor(wx/6),Math.floor(wz/6),SEED+8081)>.62){
+        set(lx,h,lz,B.LAVA);if(get(lx,h+1,lz)!==B.AIR&&!SOLID(get(lx,h+1,lz)))set(lx,h+1,lz,B.AIR);
+      }
+    }
+    if(bio==='snow'&&h>SEA&&get(lx,h,lz)===B.SNOW){
+      const r=hash2(wx,wz,SEED+9090);
+      if(r<.012&&lx>1&&lx<14&&lz>1&&lz<14){ // spruce: log + leaf cone + snow cap
+        const th=4+Math.floor(hash2(wx,wz,SEED+9091)*2);
+        for(let y=1;y<=th;y++)set(lx,h+y,lz,B.LOG);
+        for(let dy=2;dy<=th+1;dy++){const rr=dy<=th-1?2:1;for(let dx=-rr;dx<=rr;dx++)for(let dz=-rr;dz<=rr;dz++){if(dx===0&&dz===0&&dy<=th)continue;if(get(lx+dx,h+dy,lz+dz)===B.AIR)set(lx+dx,h+dy,lz+dz,B.LEAVES);}}
+        set(lx,h+th+2,lz,B.SNOWBLOCK);
+      }else if(r>.985)set(lx,h,lz,B.ICE);
+      else if(r>.96)set(lx,h+1,lz,B.SNOWBLOCK);
+    }
+  }
+  return data;
+};
+const _makeMob=makeMob;
+makeMob=function(kind,x,y,z){
+  if(kind!=='elephant'&&kind!=='tiger')return _makeMob(kind,x,y,z);
+  const m=_makeMob(kind==='elephant'?'cow':'cat',x,y,z);
+  m.kind=kind;m.hostile=(kind==='tiger');
+  if(kind==='elephant'){
+    m.hp=m.maxhp=60;m.h=2.6;m.grp.scale.setScalar(1.7);
+    m.grp.traverse(o=>{if(o.material&&o.material.color)o.material=o.material.clone(),o.material.color.set(0x9aa3ad),o.material.map=null;});
+    const trunk=box(.22,1.0,.22,null,0,.75,1.05,0x8b95a1);trunk.rotation.x=.25;m.grp.add(trunk);
+    const t1=box(.08,.45,.08,null,-.28,.95,1.0,0xf0ead8),t2=box(.08,.45,.08,null,.28,.95,1.0,0xf0ead8);
+    t1.rotation.x=.7;t2.rotation.x=.7;m.grp.add(t1,t2);
+    const e1=box(.5,.6,.06,null,-.55,1.25,.55,0x848e99),e2=box(.5,.6,.06,null,.55,1.25,.55,0x848e99);m.grp.add(e1,e2);
+  }else{
+    m.hp=m.maxhp=34;m.h=1.1;m.grp.scale.setScalar(1.45);
+    m.grp.traverse(o=>{if(o.material&&o.material.color)o.material=o.material.clone(),o.material.color.set(0xe07b24),o.material.map=null;});
+    for(let i=0;i<4;i++){const s=box(.58,.54,.09,null,0,.62,-.3+i*.24,0x222222);m.grp.add(s);}
+    const tail=box(.1,.1,.55,null,0,.85,-.75,0xe07b24);tail.rotation.x=.5;m.grp.add(tail);
+  }
+  return m;
+};
+const _killMob=killMob;
+killMob=function(m){
+  const kind=m.kind,p=m.grp.position.clone();
+  _killMob(m);
+  if(kind==='elephant'){dropItem(B.IVORY,p);dropItem(B.LEATHER,p);dropItem(B.LEATHER,p);if(Math.random()<.6)dropItem(B.BONE,p);}
+  if(kind==='tiger'){dropItem(B.TIGERHIDE,p);dropItem(B.BEEF,p);if(Math.random()<.5)dropItem(B.BONE,p);}
+};
+const _spawnMobsAround=spawnMobsAround;
+spawnMobsAround=function(){
+  _spawnMobsAround();
+  try{
+    if(typeof G==='undefined'||G.dim!=='overworld'||!G.playing)return;
+    const passives=mobs.filter(m=>!m.hostile&&m.kind!=='villager').length;
+    if(passives>=9||Math.random()>.006)return;
+    const a=Math.random()*Math.PI*2,d=20+Math.random()*18;
+    const x=Math.floor(G.pos.x+Math.cos(a)*d),z=Math.floor(G.pos.z+Math.sin(a)*d),h=heightAt(x,z),bio=biomeAt(x,z);
+    if(h<=SEA||getBlock(x,h+1,z)!==B.AIR||SOLID(getBlock(x,h+2,z)))return;
+    if(bio==='jungle'||bio==='forest')makeMob(Math.random()<.45?'tiger':'elephant',x+.5,h+1,z+.5);
+    else if(bio==='plains'&&Math.random()<.35)makeMob('elephant',x+.5,h+1,z+.5);
+  }catch(e){}
+};
+
+/* ---- 1. graphics + sound polish ---- */
+function matSound(id,place){
+  const p=.9+Math.random()*.25;
+  if([B.STONE,B.COBBLE,B.BRICKS,B.BASALT,B.OBSIDIAN].includes(id)||(id>=13&&id<=21))noiseHit(place?.05:.09,.14,1500*p);
+  else if([B.LOG,B.PLANKS,B.TABLE,B.CHEST,B.FENCE,B.DOOR].includes(id))noiseHit(.08,.16,620*p);
+  else if([B.GLASS,B.GLASS_B,B.GLASS_R,B.ICE].includes(id))blip(1500,900,.07,'sine',.07);
+  else if([B.SAND,B.GRAVEL,B.DIRT,B.GRASS,B.SNOW,B.SNOWBLOCK,17].includes(id))noiseHit(.07,.1,420*p);
+  else if([B.LEAVES,B.TALLGRASS,B.WOOL,B.WOOL_R,B.WOOL_Y].includes(id))noiseHit(.06,.07,2600*p);
+  else noiseHit(.07,.12,800*p);
+}
+const _finishBreak=finishBreak;
+finishBreak=function(hit){const id=hit?getBlock(hit.x,hit.y,hit.z):0;const r=_finishBreak(hit);if(id)matSound(id,false);return r;};
+const _doPlace=doPlace;
+doPlace=function(){const id=G.hotbar[G.sel];const r=_doPlace();if(r===1&&id)matSound(id,true);return r;};
+let stepAcc=0,lastPos=null,ambT=6,blobPool=[],sunGlow=null;
+function ensureBlobs(){
+  if(blobPool.length||typeof scene==='undefined'||!scene)return;
+  const geo=new THREE.CircleGeometry(.55,20);
+  for(let i=0;i<14;i++){const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.28,depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);blobPool.push(m);}
+}
+const _parityTick=parityTick;
+parityTick=function(dt){
+  _parityTick(dt);
+  try{
+    const now=performance.now()/1000;
+    // animated water tint/opacity (cheap, no extra geometry)
+    if(typeof matWater!=='undefined'&&matWater){matWater.opacity=.72+Math.sin(now*1.7)*.07;matWater.color.setHSL(.58,.55,.62+Math.sin(now*.9)*.05);}
+    // sunrise/sunset light tint
+    if(typeof skyLight!=='undefined'&&skyLight&&G.dim==='overworld'){
+      const tt=G.time%24000;
+      const warm=(tt>10500&&tt<14000)?1-Math.abs(tt-12250)/1750:((tt>22500||tt<1200)?.7:0);
+      skyLight.color.setRGB(1,1-.28*Math.max(0,warm),1-.5*Math.max(0,warm));
+      if(typeof sunMesh!=='undefined'&&sunMesh)sunMesh.material.color.setHSL(.11,.95,.72-.18*Math.max(0,warm));
+    }
+    // soft blob shadows under nearby mobs (capped, auto-quality friendly)
+    ensureBlobs();
+    const cap=(typeof PERF!=='undefined'&&PERF.rd<=2)?6:blobPool.length;
+    blobPool.forEach((b,i)=>{
+      const m=mobs[i];
+      if(i<cap&&m&&G.playing){const p=m.grp.position;let gy=p.y;
+        for(let y=Math.floor(p.y);y>Math.max(0,Math.floor(p.y)-6);y--)if(SOLID(getBlock(Math.floor(p.x),y,Math.floor(p.z)))){gy=y+1;break;}
+        b.visible=true;b.position.set(p.x,gy+.03,p.z);const s=Math.max(.5,Math.min(2.2,(m.h||1)*.75));b.scale.set(s,s,1);
+        b.material.opacity=Math.max(.08,.3-Math.max(0,p.y-gy)*.04);
+      }else b.visible=false;
+    });
+    // footsteps by ground material
+    if(G.playing&&G.onGround&&!G.fly){
+      if(lastPos){const dx=G.pos.x-lastPos.x,dz=G.pos.z-lastPos.z;stepAcc+=Math.hypot(dx,dz);
+        if(stepAcc>2.1){stepAcc=0;const below=getBlock(Math.floor(G.pos.x),Math.floor(G.pos.y)-1,Math.floor(G.pos.z));matSound(below||B.GRASS,true);}}
+      lastPos={x:G.pos.x,z:G.pos.z};
+    }else lastPos=null;
+    // ambient birds by day, soft wind occasionally
+    ambT-=dt;
+    if(ambT<=0){ambT=7+Math.random()*11;
+      if(G.playing&&G.dim==='overworld'&&!isNight()&&!raining){const f=2100+Math.random()*900;blip(f,f*1.25,.12,'sine',.025);setTimeout(()=>blip(f*1.1,f*.9,.1,'sine',.02),160);}
+      else if(G.playing)noiseHit(1.2,.018,500);
+    }
+  }catch(e){}
+};
+
+/* ---- labels / language refresh ---- */
+function refreshLabels(){
+  btnStyle.textContent=T('🎨 সাজ','🎨 Style');
+  btnDaily.textContent=T('🎁 প্রতিদিনের উপহার','🎁 Daily gift');
+  btnPhoto.textContent=T('📷 ফটো মোড','📷 Photo mode');
+  btnExport.textContent=T('💾 ওয়ার্ল্ড এক্সপোর্ট','💾 Export world');
+  btnImport.textContent=T('📂 ওয়ার্ল্ড ইমপোর্ট','📂 Import world');
+  btnDaily2.textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily gift & missions');
+  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7 · Developed by Md Foysal Alom';
+  if($('stylePanel').style.display==='flex')renderStyle();
+  if($('dailyPanel').style.display==='flex')renderDaily();
+}
+let lastLang='';
+setInterval(()=>{const l=window.BH_LANG||'bn';if(l!==lastLang){lastLang=l;refreshLabels();}},500);
+applyLook();refreshLabels();
+window.__v17={look,daily,applyLook,renderDaily,renderStyle,exportWorld,importWorld,setPhoto,missionProg,ensureMissions};
+})();
+
 </script>
 </body>
 </html>
