@@ -506,6 +506,13 @@ canvas{display:block;touch-action:none}
   #btnLobbyMode{min-height:52px;font-size:15px;padding:6px 12px}
   .lobBottom .bigPlay{flex:0 0 46%;width:auto;min-height:60px;font-size:25px}
 }
+
+/* ---------- v1.7.2 lobby/customize fixes (Md phone screenshots 2026-12-23) ---------- */
+.lobCol{align-items:stretch}
+.lobCol .lobBtn{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;line-height:1.2}
+#title .lobBottom{flex-wrap:wrap}
+#title .lobBottom .foot{position:static;flex:1 1 100%;order:3;display:flex;justify-content:space-between;gap:10px;left:auto;right:auto;bottom:auto;top:auto;padding:1px 4px 0;font-size:10.5px;opacity:.95;pointer-events:none}
+@media (orientation:portrait){#title .lobBottom .foot{font-size:10px}}
 </style>
 </head>
 <body>
@@ -516,7 +523,7 @@ canvas{display:block;touch-action:none}
 <!-- TITLE -->
 <div id="title">
   <button id="btnGear" title="Settings">⚙️</button>
-  <svg id="mascot" viewBox="0 0 74 104" aria-label="Blockhaven explorer">
+  <svg id="mascot" viewBox="-10 -20 94 124" aria-label="Blockhaven explorer">
     <rect x="22" y="2" width="30" height="30" fill="#8a5a3b"/>
     <rect x="22" y="2" width="30" height="9" fill="#5b3df0"/>
     <rect x="18" y="8" width="6" height="20" fill="#5b3df0"/><rect x="50" y="8" width="6" height="20" fill="#5b3df0"/>
@@ -595,7 +602,7 @@ canvas{display:block;touch-action:none}
     <div class="help" id="howBox"></div>
     <div class="navRow"><button class="mcbtn" id="btnBackHow">← ফিরে যাও</button></div>
   </div>
-  <div class="foot"><span>Blockhaven v1.7.1 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
+  <div class="foot"><span>Blockhaven v1.7.2 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
 </div>
 <div id="rotHint"><span>📱 কাত করলে বড় স্ক্রিন পাবে · Rotate for a wider view</span><button class="mcbtn" id="btnRotateAnyway" aria-label="Dismiss">✕</button></div>
 
@@ -5723,6 +5730,7 @@ function updateLobby(){
   const setPiece=(id,itemId)=>{const e=$(id);if(!e)return;const col=armorTierColor(itemId||(pl&&pl.armor));e.style.display=col?'':'none';if(col)e.setAttribute('fill',col);};
   const anyArmor=pl&&(pl.armor||Object.keys(pieces).length);
   const ag=$('lobArmor');if(ag)ag.style.display=anyArmor?'':'none';
+  if(window.__v17)window.__v17.applyLook();
   if(anyArmor){setPiece('lobHelm',pieces.helm);setPiece('lobChest',pieces.chest);setPiece('lobLegs',pieces.legs);setPiece('lobBoots',pieces.boots);setPiece('lobBoots2',pieces.boots);}
   const res=$('lobRes');
   if(res){const inv=(pl&&pl.inv)||{};res.innerHTML='<span>💎 '+(inv[B.DIAMOND]||0)+'</span><span>🥇 '+(inv[B.GOLDINGOT]||0)+'</span><span>🟢 '+(inv[B.JADE]||0)+'</span>';}
@@ -5984,16 +5992,17 @@ if(typeof TILE_CACHE!=='undefined'){delete TILE_CACHE[B.SNOWBLOCK];delete TILE_C
 
 /* ---- CSS + DOM ---- */
 const css=document.createElement('style');css.textContent=`
-.v17Panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:90;padding:10px;box-sizing:border-box}
-.v17Box{background:#e8e8e8;color:#222;border:4px solid #111;border-radius:14px;max-width:min(96vw,620px);width:100%;max-height:92vh;overflow:auto;padding:16px;box-sizing:border-box;font-family:inherit}
-.v17Box h2{margin:0 34px 8px 0}.v17X{float:right;background:none;border:none;color:#e02020;font-size:28px;font-weight:900;cursor:pointer}
+.v17Panel{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.55);z-index:90;padding:10px;box-sizing:border-box}
+.v17Box{position:relative;background:#e8e8e8;color:#222;border:4px solid #111;border-radius:14px;max-width:min(96vw,620px);width:100%;max-height:calc(100dvh - 20px);overflow:auto;padding:16px;box-sizing:border-box;font-family:inherit}
+.v17Box h2{position:sticky;top:-16px;z-index:3;background:#e8e8e8;margin:-16px -16px 8px;padding:12px 48px 8px 16px}.v17X{position:absolute;top:4px;right:10px;z-index:4;background:#e8e8e8;border:none;color:#e02020;font-size:28px;font-weight:900;cursor:pointer;line-height:1;padding:4px 6px}
 .v17Row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.v17Sw{width:44px;height:44px;border:3px solid #333;border-radius:10px;cursor:pointer}.v17Sw.on{outline:4px solid #57d93d}
 .v17Opt{color:#222;padding:9px 12px;border:3px solid #222;border-radius:10px;background:#fff;font-weight:700;cursor:pointer}.v17Opt.on{background:#7ac74f;color:#fff}
 .v17Card{background:#fff;border:3px solid #bbb;border-radius:12px;padding:10px;margin:8px 0}
 body.photoMode #hud,body.photoMode #touchUI,body.photoMode #title,body.photoMode #quest{display:none!important}
 #photoBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;display:none;gap:8px}
 body.photoMode #photoBar{display:flex}
-@media (orientation:portrait){.v17Box{max-height:94vh}.lobCol .lobBtn{font-size:15px}}`;
+@media (orientation:portrait){.v17Box{max-height:calc(100dvh - 20px)}.lobCol .lobBtn{font-size:15px}}
+@media (orientation:landscape) and (max-height:600px){.v17Sw{width:34px;height:34px}.v17Row{gap:6px;margin:5px 0}.v17Opt{padding:6px 10px}.v17Box{padding:12px 16px}.v17Box h2{top:-12px;margin:-12px -16px 6px;padding-top:9px;font-size:19px}}`;
 document.head.appendChild(css);
 function mkPanel(id,html){const d=document.createElement('div');d.className='v17Panel';d.id=id;d.innerHTML='<div class="v17Box"><button class="v17X" data-v17close="'+id+'">✕</button>'+html+'</div>';document.body.appendChild(d);return d;}
 mkPanel('stylePanel','<h2 id="v17StyleTitle"></h2><div id="v17StyleBody"></div>');
@@ -6022,22 +6031,30 @@ function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>
 function applyLook(){
   try{localStorage.setItem('bh_look',JSON.stringify(look));}catch(e){}
   const svg=$('mascot');if(!svg)return;const R=svg.querySelectorAll(':scope > rect');
-  // rect order: face,hairTop,hairL,hairR,eyes..,mouth,scarf,torso,stripe,armL,armR,cuffL,cuffR,torch...
-  if(R[1])R[1].setAttribute('fill',look.hairColor);
+  const armor=$('lobArmor'),helmetOn=!!(armor&&armor.style.display!=='none');
+  // hair: hidden under a worn helmet so nothing clips through it
+  if(R[1]){R[1].setAttribute('fill',look.hairColor);R[1].style.display=helmetOn?'none':'';}
   const sideH=look.hair==='long'?30:(look.hair==='flat'?8:20);
-  [R[2],R[3]].forEach(r=>{if(r){r.setAttribute('fill',look.hairColor);r.setAttribute('height',sideH);r.style.display=look.hair==='mohawk'?'none':'';}});
+  [R[2],R[3]].forEach(r=>{if(r){r.setAttribute('fill',look.hairColor);r.setAttribute('height',sideH);r.style.display=(helmetOn||look.hair==='mohawk')?'none':'';}});
   if(R[1]){R[1].setAttribute('height',look.hair==='mohawk'?16:9);R[1].setAttribute('x',look.hair==='mohawk'?30:22);R[1].setAttribute('width',look.hair==='mohawk'?14:30);}
   if(R[8])R[8].setAttribute('fill',look.outfit);
   [R[10],R[11]].forEach(r=>{if(r)r.setAttribute('fill',shade(look.outfit,.78));});
   let hat=svg.querySelector('#v17Hat');
   if(!hat){hat=document.createElementNS('http://www.w3.org/2000/svg','g');hat.id='v17Hat';svg.appendChild(hat);}
-  const NS='http://www.w3.org/2000/svg';const rect=(x,y,w,h,f)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);hat.appendChild(r);};
+  const NS='http://www.w3.org/2000/svg';
+  const rect=(x,y,w,h,f)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('fill',f);hat.appendChild(r);};
+  const poly=(pts,f)=>{const p=document.createElementNS(NS,'polygon');p.setAttribute('points',pts);p.setAttribute('fill',f);hat.appendChild(p);};
+  const circ=(cx,cy,r,f)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill',f);hat.appendChild(c);};
   hat.innerHTML='';
-  if(look.hat==='cap'){rect(18,0,38,8,shade(look.outfit,.9));rect(14,7,46,5,shade(look.outfit,.7));}
-  else if(look.hat==='crown'){rect(22,-2,30,9,'#f5d13d');rect(22,-8,6,7,'#f5d13d');rect(34,-9,6,8,'#f5d13d');rect(46,-8,6,7,'#f5d13d');rect(34,-1,6,5,'#d64545');}
-  else if(look.hat==='horns'){rect(14,-6,7,14,'#e8dcc8');rect(53,-6,7,14,'#e8dcc8');}
-  else if(look.hat==='flower'){rect(44,-4,10,10,'#ff7eb6');rect(47,-1,4,4,'#ffe27a');rect(20,2,8,8,'#ff7eb6');}
-  // in-game sleeve follows outfit
+  const top=helmetOn?-3:1; // hats sit on the helmet when one is worn, else on the hair
+  if(look.hat==='cap'){rect(19,top-5,36,8,shade(look.outfit,.92));rect(15,top+2,44,5,shade(look.outfit,.68));}
+  else if(look.hat==='crown'){rect(21,top-2,32,9,'#f5d13d');poly('21,'+(top-2)+' 21,'+(top-13)+' 29,'+(top-2),'#f5d13d');poly('33,'+(top-2)+' 37,'+(top-15)+' 41,'+(top-2),'#f5d13d');poly('45,'+(top-2)+' 53,'+(top-13)+' 53,'+(top-2),'#f5d13d');rect(34,top,6,5,'#d64545');rect(24,top+1,4,4,'#2e7fd9');rect(46,top+1,4,4,'#2e9e5b');}
+  else if(look.hat==='horns'){
+    poly('23,8 10,-16 29,1','#e8dcc8');poly('23,8 16,-9 29,1','#c9b48f');
+    poly('51,8 64,-16 45,1','#e8dcc8');poly('51,8 58,-9 45,1','#c9b48f');
+    rect(19,4,9,6,'#8a6b45');rect(46,4,9,6,'#8a6b45');
+  }
+  else if(look.hat==='flower'){const fx=50,fy=top-4;[[-5,0],[5,0],[0,-5],[0,5]].forEach(d=>circ(fx+d[0],fy+d[1],4.4,'#ff7eb6'));circ(fx,fy,3.4,'#ffe27a');circ(23,top+2,3.6,'#ff7eb6');circ(23,top+2,2,'#ffe27a');}
   try{if(typeof handGrp!=='undefined'&&handGrp&&handGrp.children[0])handGrp.children[0].material.color.set(look.outfit);}catch(e){}
 }
 function renderStyle(){
@@ -6052,7 +6069,7 @@ function renderStyle(){
    '<p>'+T('পছন্দ মনে থাকবে, লবি আর গেমের হাতে দেখা যাবে।','Saved automatically; shown in the lobby and on your in-game arm.')+'</p>';
   $('v17StyleBody').querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{look[b.dataset.look]=b.dataset.val;applyLook();renderStyle();SFX.click();});
 }
-btnStyle.onclick=()=>{renderStyle();$('stylePanel').style.display='flex';SFX.click();};
+btnStyle.onclick=()=>{renderStyle();const p=$('stylePanel');p.style.display='flex';p.querySelector('.v17Box').scrollTop=0;SFX.click();};
 
 /* ---- 3. daily rewards + missions ---- */
 let daily={lastClaim:'',streak:0,missionDate:'',base:{},claimed:[]};
@@ -6097,7 +6114,7 @@ function renderDaily(){
     toast(T('🏆 মিশন শেষ! ','🏆 Mission complete! ')+itemName(m.reward[0])+' ×'+m.reward[1],3600);renderDaily();
   });
 }
-const openDaily=()=>{renderDaily();$('dailyPanel').style.display='flex';SFX.click();};
+const openDaily=()=>{renderDaily();const p=$('dailyPanel');p.style.display='flex';p.querySelector('.v17Box').scrollTop=0;SFX.click();};
 btnDaily.onclick=openDaily;btnDaily2.onclick=openDaily;
 
 /* ---- 4. save export / import ---- */
@@ -6319,7 +6336,8 @@ function refreshLabels(){
   btnExport.textContent=T('💾 ওয়ার্ল্ড এক্সপোর্ট','💾 Export world');
   btnImport.textContent=T('📂 ওয়ার্ল্ড ইমপোর্ট','📂 Import world');
   btnDaily2.textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily gift & missions');
-  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7.1 · Developed by Md Foysal Alom';
+  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.7.2 · Developed by Md Foysal Alom';
+  (function(){const f=document.querySelector('#title .foot'),b=document.querySelector('.lobBottom');if(f&&b&&f.parentNode!==b)b.appendChild(f);})();
   if($('stylePanel').style.display==='flex')renderStyle();
   if($('dailyPanel').style.display==='flex')renderDaily();
 }
