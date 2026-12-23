@@ -33,7 +33,7 @@ Full Bangla + English UI, works offline, and the Android APK is only ~700 KB.
 
 ## 📦 Version
 
-Current: **v1.8.0** — fully playable in phone portrait AND landscape (rotate any time), — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
+Current: **v1.9.0** — fully playable in phone portrait AND landscape (rotate any time), — Aurora Isles, Aurora Warden boss, wings, raids, achievements,
 mineshafts/dungeons, observer/repeater, sneak & critical hits, calmer rain.
 
 ## ℹ️ About
@@ -47,7 +47,7 @@ Single-file HTML5 (`play.html`), no external requests, saves stay on your device
 ## v1.7
 Character customization, daily rewards/missions, save export/import (.bhworld), snow/volcano biomes, elephants/tigers, photo mode, graphics/sound polish.
 
-## v1.8.0
+## v1.9.0
 
 Quest tree: 30 quests in 6 chapters (Getting Started, The Mines, Surviving, Machines, Adventure, Mastery) with prerequisites and claimable one-time rewards (items + XP). Real detection from stats/inventory/events, retroactive credit from existing saves, per-world persistence, Bangla + English. Lobby card renamed "🌳 মিশন ও অর্জন" with tabs: quest tree / achievements / statistics.
 
@@ -61,3 +61,7 @@ Lobby/customize fixes from phone testing: horns/crown/cap/flower render cleanly 
 
 ## v1.7.1
 Redesigned lobby (top bar with real resource counts, slim left menu, large centre character, right daily/achievement cards, bottom world selector + huge Play button) that fits short phone landscape screens and portrait; no feature changes.
+
+## v1.9.0
+
+Tide Temple, Forest Manor, Trial Vault chamber (3 waves -> Trial Key -> vault), Spark Comparator, Tripwire, 6-direction pistons, splash tonics, villager trade levelling (levels 1-5, 8 unlockable trades), creative inventory search (Bangla+English), key rebinding + touch button size. 35 quests. No new animals.

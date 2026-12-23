@@ -616,7 +616,7 @@ canvas{display:block;touch-action:none}
     <div class="help" id="howBox"></div>
     <div class="navRow"><button class="mcbtn" id="btnBackHow">← ফিরে যাও</button></div>
   </div>
-  <div class="foot"><span>Blockhaven v1.8.0 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
+  <div class="foot"><span>Blockhaven v1.9.0 · Developed by Md Foysal Alom</span><span id="footNote">অরিজিনাল ভক্সেল সারভাইভাল • অফলাইনেও চলে</span></div>
 </div>
 <div id="rotHint"><span>📱 কাত করলে বড় স্ক্রিন পাবে · Rotate for a wider view</span><button class="mcbtn" id="btnRotateAnyway" aria-label="Dismiss">✕</button></div>
 
@@ -895,7 +895,7 @@ Object.assign(ARMOR_RED,{[B.HELM_L]:.04,[B.CHEST_L]:.08,[B.LEGS_L]:.06,[B.BOOTS_
 const isFood=id=>id===B.APPLE||id===B.BREAD||id===B.PORK||id===B.BEEF||id===B.CHICKEN||id===B.CPORK||id===B.CBEEF||id===B.CCHICKEN||id===B.RAWFISH||id===B.COOKFISH||id===B.CARROT||id===B.SUNAPPLE||id===B.POTATO||id===B.CPOTATO||id===B.MELONSLICE||id===B.HONEY||id===B.CAKE||id===B.COOKIE;
 const FOODV={};FOODV[B.APPLE]=4;FOODV[B.BREAD]=5;FOODV[B.PORK]=3;FOODV[B.BEEF]=3;FOODV[B.CHICKEN]=2;FOODV[B.CPORK]=8;FOODV[B.CBEEF]=8;FOODV[B.CCHICKEN]=6;FOODV[B.RAWFISH]=2;FOODV[B.COOKFISH]=6;FOODV[B.CARROT]=3;FOODV[B.SUNAPPLE]=6;FOODV[B.POTATO]=2;FOODV[B.CPOTATO]=6;FOODV[B.MELONSLICE]=3;FOODV[B.HONEY]=5;FOODV[B.CAKE]=10;FOODV[B.COOKIE]=3; // cooked fills far more than raw
 const SOLID=id=>id!==B.AIR&&id!==B.WATER&&id!==B.LAVA&&id!==B.PORTAL&&id!==B.TORCH&&id!==B.TALLGRASS&&!isWheat(id)&&id!==B.FLOWER_R&&id!==B.FLOWER_Y&&id!==B.DOOR_OPEN
- &&id!==B.AURORAPORTAL&&id!==B.SKYFLOWER&&id!==B.LEVER&&id!==B.LEVER_ON&&id!==B.SPARKWIRE&&id!==B.LADDER&&id!==B.IRONDOOR_OPEN&&id!==B.TRAPDOOR_OPEN&&id!==B.CARROT0&&id!==B.CARROT1&&id!==B.SAPLING&&id!==B.BUTTON&&id!==B.BUTTON_ON&&id!==B.PLATE&&id!==B.PLATE_ON&&id!==B.RAIL&&id!==B.POTATO0&&id!==B.POTATO1&&id!==B.SUGARCANE&&id!==B.GATE_OPEN;
+ &&id!==B.AURORAPORTAL&&id!==B.SKYFLOWER&&id!==B.LEVER&&id!==B.LEVER_ON&&id!==B.SPARKWIRE&&id!==B.LADDER&&id!==B.IRONDOOR_OPEN&&id!==B.TRAPDOOR_OPEN&&id!==B.CARROT0&&id!==B.CARROT1&&id!==B.SAPLING&&id!==B.BUTTON&&id!==B.BUTTON_ON&&id!==B.PLATE&&id!==B.PLATE_ON&&id!==B.RAIL&&id!==B.POTATO0&&id!==B.POTATO1&&id!==B.SUGARCANE&&id!==B.GATE_OPEN&&id!==242&&id!==243;
 const OPAQUE=id=>SOLID(id)&&id!==B.GLASS&&id!==B.LEAVES&&id!==B.SLAB&&id!==B.DOOR&&id!==B.FENCE&&id!==B.STAIRS_W&&id!==B.STAIRS_S&&id!==B.TRAPDOOR&&id!==B.IRONDOOR&&id!==B.GLASS_B&&id!==B.GLASS_R&&id!==B.GATE&&id!==B.WALL&&id!==B.LANTERN&&id!==B.CAMPFIRE&&id!==B.HOPPER&&id!==B.BREWSTAND&&id!==B.CLOUD&&id!==B.SKYLEAVES&&id!==B.BEACON&&id!==B.SPAWNER; // slab is only half a block: neighbours' faces next to it must still render
 
 /* ================= TEXTURE ATLAS (self-drawn 16x16) ================= */
@@ -4481,7 +4481,7 @@ function sparkUpdate(cx,cy,cz){
     const R=18,dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
     const poweredWire=new Set(),queue=[];
     for(let x=cx-R;x<=cx+R;x++)for(let y=Math.max(0,cy-6);y<=Math.min(WH-1,cy+6);y++)for(let z=cz-R;z<=cz+R;z++){
-      const _src=getBlock(x,y,z);if(_src!==B.LEVER_ON&&_src!==B.BUTTON_ON&&_src!==B.PLATE_ON&&_src!==B.OBSERVER_ON&&_src!==B.REPEATER_ON)continue;
+      const _src=getBlock(x,y,z);if(_src!==B.LEVER_ON&&_src!==B.BUTTON_ON&&_src!==B.PLATE_ON&&_src!==B.OBSERVER_ON&&_src!==B.REPEATER_ON&&_src!==241&&_src!==243)continue;
       for(const d of dirs){const nx=x+d[0],ny=y+d[1],nz=z+d[2];
         if(getBlock(nx,ny,nz)===B.SPARKWIRE&&!poweredWire.has(nx+','+ny+','+nz)){poweredWire.add(nx+','+ny+','+nz);queue.push([nx,ny,nz,1]);}}
     }
@@ -4489,7 +4489,7 @@ function sparkUpdate(cx,cy,cz){
       for(const d of dirs){const nx=x+d[0],ny=y+d[1],nz=z+d[2],k=nx+','+ny+','+nz;
         if(getBlock(nx,ny,nz)===B.SPARKWIRE&&!poweredWire.has(k)){poweredWire.add(k);queue.push([nx,ny,nz,dist+1]);}}}
     const isPowered=(x,y,z)=>dirs.some(d=>{const id=getBlock(x+d[0],y+d[1],z+d[2]);
-      return id===B.LEVER_ON||id===B.BUTTON_ON||id===B.PLATE_ON||id===B.OBSERVER_ON||id===B.REPEATER_ON||poweredWire.has((x+d[0])+','+(y+d[1])+','+(z+d[2]));});
+      return id===B.LEVER_ON||id===B.BUTTON_ON||id===B.PLATE_ON||id===B.OBSERVER_ON||id===B.REPEATER_ON||id===241||id===243||poweredWire.has((x+d[0])+','+(y+d[1])+','+(z+d[2]));});
     for(let x=cx-R;x<=cx+R;x++)for(let y=Math.max(0,cy-6);y<=Math.min(WH-1,cy+6);y++)for(let z=cz-R;z<=cz+R;z++){
       const id=getBlock(x,y,z);if(!sparkDevices().includes(id))continue;
       const on=isPowered(x,y,z);
@@ -4498,18 +4498,22 @@ function sparkUpdate(cx,cy,cz){
       else if(id===B.IRONDOOR&&on)setBlock(x,y,z,B.IRONDOOR_OPEN);
       else if(id===B.IRONDOOR_OPEN&&!on)setBlock(x,y,z,B.IRONDOOR);
       else if((id===B.PISTON||id===B.STICKYPISTON)&&on){
-        const above=getBlock(x,y+1,z),above2=getBlock(x,y+2,z);
-        const movable=above!==B.AIR&&above!==B.BEDROCK&&above!==B.OBSIDIAN&&above!==B.PORTAL&&above!==B.WATER&&above!==B.LAVA;
-        if(above===B.AIR||(movable&&(above2===B.AIR||above2===B.WATER))){
-          if(movable)setBlock(x,y+2,z,above);
-          if(movable)setBlock(x,y+1,z,B.AIR);
+        const dir=(window.__v19PistonDir?window.__v19PistonDir(x,y,z):[0,1,0]);
+        const fx=x+dir[0],fy=y+dir[1],fz=z+dir[2],gx=x+dir[0]*2,gy=y+dir[1]*2,gz=z+dir[2]*2;
+        const front=getBlock(fx,fy,fz),front2=getBlock(gx,gy,gz);
+        const movable=front!==B.AIR&&front!==B.BEDROCK&&front!==B.OBSIDIAN&&front!==B.PORTAL&&front!==B.WATER&&front!==B.LAVA;
+        if(front===B.AIR||(movable&&(front2===B.AIR||front2===B.WATER))){
+          if(movable)setBlock(gx,gy,gz,front);
+          if(movable)setBlock(fx,fy,fz,B.AIR);
           setBlock(x,y,z,id===B.PISTON?B.PISTON_ON:B.STICKY_ON);SFX.click();if(window.__questFlag)window.__questFlag('pistonOn');
         }
       }
       else if((id===B.PISTON_ON||id===B.STICKY_ON)&&!on){
+        const dir=(window.__v19PistonDir?window.__v19PistonDir(x,y,z):[0,1,0]);
+        const fx=x+dir[0],fy=y+dir[1],fz=z+dir[2],gx=x+dir[0]*2,gy=y+dir[1]*2,gz=z+dir[2]*2;
         setBlock(x,y,z,id===B.PISTON_ON?B.PISTON:B.STICKYPISTON);SFX.click();
-        if(id===B.STICKY_ON){const pulled=getBlock(x,y+2,z);
-          if(pulled!==B.AIR&&pulled!==B.WATER&&pulled!==B.LAVA&&getBlock(x,y+1,z)===B.AIR){setBlock(x,y+1,z,pulled);setBlock(x,y+2,z,B.AIR);}}
+        if(id===B.STICKY_ON){const pulled=getBlock(gx,gy,gz);
+          if(pulled!==B.AIR&&pulled!==B.WATER&&pulled!==B.LAVA&&getBlock(fx,fy,fz)===B.AIR){setBlock(fx,fy,fz,pulled);setBlock(gx,gy,gz,B.AIR);}}
       }
       else if(id===B.BOOMBARREL&&on)igniteBoom(x,y,z);
       else if(id===B.DISPENSER&&typeof dispenseItem==='function')dispenseItem(x,y,z,on);
@@ -6348,7 +6352,7 @@ function refreshLabels(){
   btnExport.textContent=T('💾 ওয়ার্ল্ড এক্সপোর্ট','💾 Export world');
   btnImport.textContent=T('📂 ওয়ার্ল্ড ইমপোর্ট','📂 Import world');
   btnDaily2.textContent=T('🎁 প্রতিদিনের উপহার ও মিশন','🎁 Daily gift & missions');
-  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.8.0 · Developed by Md Foysal Alom';
+  document.querySelectorAll('.foot span')[0].textContent='Blockhaven v1.9.0 · Developed by Md Foysal Alom';
   (function(){const f=document.querySelector('#title .foot'),b=document.querySelector('.lobBottom');if(f&&b&&f.parentNode!==b)b.appendChild(f);})();
   if($('stylePanel').style.display==='flex')renderStyle();
   if($('dailyPanel').style.display==='flex')renderDaily();
@@ -6570,6 +6574,473 @@ renderAchPanel=function(){
 };
 setInterval(()=>{if(G.playing)questCheck(true);},1500);
 window.__quests={defs:QUEST_DEFS,check:questCheck,claim:questClaim,state:questState,render:renderAchPanel};
+
+
+/* ================= v1.9.0 (2026-12-23) =================
+   Md: add the remaining Minecraft-like systems, NO new animals.
+   Original structures (Tide Temple / Forest Manor / Trial Vault chamber,
+   existing hostile mobs only), comparator + tripwire + 6-direction pistons,
+   splash tonics, villager trade levelling, creative search, key rebinding
+   + touch button size. All names/designs original. */
+(function(){
+const T=(b,e)=>isBn()?b:e;
+/* ---- new ids ---- */
+B.COMPARATOR=240;B.COMPARATOR_ON=241;B.TRIPWIRE=242;B.TRIPWIRE_ON=243;B.VAULT=244;
+B.SPLASH_HEAL=245;B.SPLASH_SWIFT=246;B.SPLASH_EMBER=247;B.SPLASH_REGEN=248;B.SPLASH_JUMP=249;B.SPLASH_NIGHT=250;
+B.TIDEBRICK=251;B.TRIALKEY=252;
+const NEW19=[B.COMPARATOR,B.TRIPWIRE,B.VAULT,B.TIDEBRICK];
+NEW19.forEach(id=>{if(!NEWBLOCKS.includes(id))NEWBLOCKS.push(id);if(typeof ALLBLOCKS!=='undefined'&&!ALLBLOCKS.includes(id))ALLBLOCKS.push(id);});
+[B.SPLASH_HEAL,B.SPLASH_SWIFT,B.SPLASH_EMBER,B.SPLASH_REGEN,B.SPLASH_JUMP,B.SPLASH_NIGHT,B.TRIALKEY].forEach(id=>{if(typeof ALLBLOCKS!=='undefined'&&!ALLBLOCKS.includes(id))ALLBLOCKS.push(id);});
+Object.assign(NAMES,{[B.COMPARATOR]:'Spark Comparator',[B.COMPARATOR_ON]:'Spark Comparator (on)',[B.TRIPWIRE]:'Tripwire',[B.TRIPWIRE_ON]:'Tripwire (triggered)',[B.VAULT]:'Trial Vault',
+[B.SPLASH_HEAL]:'Splash Healing Tonic',[B.SPLASH_SWIFT]:'Splash Swift Tonic',[B.SPLASH_EMBER]:'Splash Ember Tonic',[B.SPLASH_REGEN]:'Splash Regen Tonic',[B.SPLASH_JUMP]:'Splash Jump Tonic',[B.SPLASH_NIGHT]:'Splash Night-Eye Tonic',
+[B.TIDEBRICK]:'Tidebrick',[B.TRIALKEY]:'Trial Key'});
+Object.assign(NAMES_BN,{[B.COMPARATOR]:'স্পার্ক তুলনাকারী',[B.COMPARATOR_ON]:'স্পার্ক তুলনাকারী (চালু)',[B.TRIPWIRE]:'ফাঁদ-সুতো',[B.TRIPWIRE_ON]:'ফাঁদ-সুতো (চালু)',[B.VAULT]:'পরীক্ষার ভল্ট',
+[B.SPLASH_HEAL]:'ছোড়া সারানো টনিক',[B.SPLASH_SWIFT]:'ছোড়া গতি টনিক',[B.SPLASH_EMBER]:'ছোড়া আগুন টনিক',[B.SPLASH_REGEN]:'ছোড়া সারানো-ধীরে টনিক',[B.SPLASH_JUMP]:'ছোড়া লাফ টনিক',[B.SPLASH_NIGHT]:'ছোড়া রাত-চোখ টনিক',
+[B.TIDEBRICK]:'জোয়ার-ইট',[B.TRIALKEY]:'পরীক্ষার চাবি'});
+Object.assign(HARD,{[B.COMPARATOR]:.7,[B.COMPARATOR_ON]:.7,[B.TRIPWIRE]:.05,[B.TRIPWIRE_ON]:.05,[B.VAULT]:4,[B.TIDEBRICK]:1.9});
+DROP[B.COMPARATOR_ON]=B.COMPARATOR;DROP[B.TRIPWIRE_ON]=B.TRIPWIRE;DROP[B.VAULT]=0;
+const _blockTiles=blockTiles;
+blockTiles=function(id){
+ if(id===B.COMPARATOR)return[TILE.repeater,TILE.repeater,TILE.repeater];
+ if(id===B.COMPARATOR_ON)return[TILE.repeater_on,TILE.repeater_on,TILE.repeater_on];
+ if(id===B.TRIPWIRE||id===B.TRIPWIRE_ON)return[TILE.wire,TILE.wire,TILE.wire];
+ if(id===B.VAULT)return[TILE.spawner,TILE.beacon,TILE.spawner];
+ if(id===B.TIDEBRICK)return[TILE.mossy,TILE.mossy,TILE.mossy];
+ return _blockTiles(id);
+};
+const SPLASH_OF={[B.SPLASH_HEAL]:B.TONIC_HEAL,[B.SPLASH_SWIFT]:B.TONIC_SWIFT,[B.SPLASH_EMBER]:B.TONIC_EMBER,[B.SPLASH_REGEN]:B.TONIC_REGEN,[B.SPLASH_JUMP]:B.TONIC_JUMP,[B.SPLASH_NIGHT]:B.TONIC_NIGHT};
+const _itemIcon=itemIcon;
+itemIcon=function(id,cv){return _itemIcon(SPLASH_OF[id]||(id===B.TRIALKEY?B.AURORAKEY:id),cv);};
+/* ---- persistent v1.9 state (per world, inside batch3) ---- */
+function v19(){G._v19=G._v19||{};const s=G._v19;s.pistonDir=s.pistonDir||{};s.tradeLv=s.tradeLv||{};s.vaultClaimed=s.vaultClaimed||{};s.trialDone=s.trialDone||{};return s;}
+const _b3Save=batch3Save,_b3Load=batch3Load;
+batch3Save=function(){const d=_b3Save()||{};d.v19=JSON.parse(JSON.stringify(v19()));return d;};
+batch3Load=function(d){_b3Load(d);G._v19=(d&&d.v19)?JSON.parse(JSON.stringify(d.v19)):null;v19();};
+window.__v19PistonDir=function(x,y,z){return v19().pistonDir[G.dim+'|'+x+','+y+','+z]||[0,1,0];};
+/* ---- recipes ---- */
+RECIPES.push(
+ {out:B.COMPARATOR,n:1,cost:{[B.STONE]:3,[B.REDSTONE]:2,[B.IRONINGOT]:1},label:'Spark Comparator (reads chest fill)'},
+ {out:B.TRIPWIRE,n:4,cost:{[B.STRING]:2,[B.STICK]:2,[B.IRONINGOT]:1},label:'Tripwire ×4 (step on it = Spark signal)'},
+ {out:B.TIDEBRICK,n:4,cost:{[B.SANDSTONE]:4,[B.AZURE]:1},label:'Tidebrick ×4'});
+for(const[splash,tonic]of Object.entries(SPLASH_OF))
+ RECIPES.push({out:+splash,n:1,cost:{[tonic]:1,[B.SLIMEBALL]:1},label:'Splash tonic (throw it!)'});
+/* ================= STRUCTURES ================= */
+function tideLayout(cx,cz){const C=192;if(hash2(cx,cz,SEED+191001)>.7)return null;
+ let best=null;
+ for(let i=0;i<9;i++){const x=cx*C+30+Math.floor(hash2(cx+i,cz,SEED+191002+i)*130),z=cz*C+30+Math.floor(hash2(cx,cz+i,SEED+191003+i)*130);
+  const h=heightAt(x,z);if(!best||h<best.h)best={x,z,h};}
+ if(best.h>SEA+2)return null;return{kind:'tide',x:best.x,z:best.z,y:SEA-4}; /* terrain has almost no deep ocean (min h~30, SEA=31): temple sits half-submerged at the coast */}
+function manorLayout(cx,cz){const C=224;if(hash2(cx,cz,SEED+192001)>.5)return null;
+ const x=cx*C+50+Math.floor(hash2(cx,cz,SEED+192002)*120),z=cz*C+50+Math.floor(hash2(cx,cz,SEED+192003)*120);
+ const bio=biomeAt(x,z);if(bio!=='forest'&&bio!=='jungle')return null;
+ const h=heightAt(x,z);if(h<=SEA)return null;return{kind:'manor',x,z,y:h};}
+function trialLayout(cx,cz){const C=160;if(hash2(cx,cz,SEED+193001)>.55)return null;
+ const x=cx*C+35+Math.floor(hash2(cx,cz,SEED+193002)*90),z=cz*C+35+Math.floor(hash2(cx,cz,SEED+193003)*90);
+ const y=11+Math.floor(hash2(cx,cz,SEED+193004)*6);return{kind:'trial',x,z,y};}
+function layoutsNear(wx,wz,rad){
+ const out=[];
+ const scan=(C,fn)=>{for(let a=Math.floor((wx-rad)/C);a<=Math.floor((wx+rad)/C);a++)for(let b=Math.floor((wz-rad)/C);b<=Math.floor((wz+rad)/C);b++){const L=fn(a,b);if(L)out.push(L);}};
+ scan(192,tideLayout);scan(224,manorLayout);scan(160,trialLayout);return out;
+}
+const _genChunk19=genChunk;
+genChunk=function(cx,cz){
+ const data=_genChunk19(cx,cz);
+ if(typeof G!=='undefined'&&G.dim!=='overworld')return data;
+ const em=edits.get(ckey(cx,cz));
+ const put=(wx,wy,wz,id)=>{const lx=wx-cx*16,lz=wz-cz*16;if(lx<0||lx>15||lz<0||lz>15||wy<1||wy>=WH)return;const i=widx(lx,wy,lz);if(em&&em.has(i))return;data[i]=id;if(id===B.TORCH)torchAdd(wx,wy,wz);};
+ for(const L of layoutsNear(cx*16+8,cz*16+8,40)){
+  if(L.kind==='tide'){const{x,z,y}=L;
+   for(let dx=-6;dx<=6;dx++)for(let dz=-6;dz<=6;dz++)for(let dy=0;dy<=7;dy++){
+    const border=Math.abs(dx)===6||Math.abs(dz)===6||dy===0||dy===7;
+    put(x+dx,y+dy,z+dz,border?(hash2(x+dx,z+dz,SEED+dy)<.3?B.MOSSYCOBBLE:B.TIDEBRICK):B.AIR);}
+   for(const[px,pz]of[[-4,-4],[4,-4],[-4,4],[4,4]])for(let dy=1;dy<=6;dy++)put(x+px,y+dy,z+pz,B.TIDEBRICK);
+   for(let dy=1;dy<=3;dy++){put(x,y+dy,z+6,B.AIR);put(x,y+dy,z+5,B.AIR);}
+   for(let dy=1;dy<=12;dy++)for(let dz=6;dz<=9;dz++)put(x,y+dy,z+dz,B.AIR); /* entrance trench through sand */
+   put(x,y+1,z,B.SPAWNER);put(x-3,y+1,z-3,B.CHEST);put(x+3,y+1,z+3,B.CHEST);
+   put(x,y+6,z,B.GLOWSTONE);put(x-5,y+4,z,B.GLOWSTONE);put(x+5,y+4,z,B.GLOWSTONE);
+  }else if(L.kind==='manor'){const{x,z,y}=L;
+   for(let dx=-7;dx<=7;dx++)for(let dz=-5;dz<=5;dz++){
+    put(x+dx,y,z+dz,B.PLANKS);
+    for(let dy=1;dy<=7;dy++){
+     const border=Math.abs(dx)===7||Math.abs(dz)===5||dy===4||dy===7;
+     const corner=Math.abs(dx)===7&&Math.abs(dz)===5;
+     let id=border?(corner?B.LOG:B.PLANKS):B.AIR;
+     if(dy===4&&Math.abs(dx)<7&&Math.abs(dz)<5)id=(dx===0&&dz===0)?B.AIR:B.PLANKS;
+     if((dy===2||dy===6)&&(Math.abs(dx)===7||Math.abs(dz)===5)&&((dx+dz)%3===0))id=B.GLASS;
+     put(x+dx,y+dy,z+dz,id);}
+    put(x+dx,y+8,z+dz,Math.abs(dx)===7||Math.abs(dz)===5?B.LOG:B.PLANKS);}
+   for(let dy=1;dy<=3;dy++){put(x,y+dy,z+5,B.AIR);put(x,y+dy,z+6,B.AIR);put(x,y+dy,z+7,B.AIR);}
+   for(let dz=-4;dz<=4;dz++)for(let dy=1;dy<=3;dy++)if(dz!==0)put(x,y+dy,z+dz,B.PLANKS);
+   for(let dx=-6;dx<=6;dx++)for(let dy=5;dy<=6;dy++)if(dx!==0)put(x+dx,y+dy,z,B.PLANKS);
+   put(x-5,y+1,z-3,B.CHEST);put(x+5,y+1,z+3,B.CHEST);put(x-5,y+5,z+3,B.CHEST);put(x+5,y+5,z-3,B.SPAWNER);
+   put(x-3,y+1,z-3,B.BED);put(x+3,y+1,z-3,B.TABLE);put(x,y+3,z-4,B.TORCH);put(x,y+7,z+4,B.TORCH);
+   put(x-6,y+1,z+4,B.BOOKSHELF||B.PLANKS);
+  }else{const{x,z,y}=L;
+   for(let dx=-7;dx<=7;dx++)for(let dz=-7;dz<=7;dz++)for(let dy=-1;dy<=6;dy++){
+    const border=Math.abs(dx)===7||Math.abs(dz)===7||dy===-1||dy===6;
+    put(x+dx,y+dy,z+dz,border?(hash2(x+dx,z+dz,SEED+dy*7)<.4?B.MOSSYCOBBLE:B.CRACKEDBRICK):B.AIR);}
+   for(const[px,pz]of[[-5,-5],[5,-5],[-5,5],[5,5]])for(let dy=0;dy<=5;dy++)put(x+px,y+dy,z+pz,B.CRACKEDBRICK);
+   put(x,y,z,B.VAULT);put(x-5,y,z,B.SPAWNER);put(x+5,y,z,B.SPAWNER);
+   put(x,y,z-5,B.CHEST);put(x-6,y+3,z-6,B.TORCH);put(x+6,y+3,z+6,B.TORCH);put(x,y+5,z,B.GLOWSTONE);
+  }
+ }
+ return data;
+};
+/* loot for the new structures */
+const _loot19=structureLootFor;
+structureLootFor=function(x,y,z){
+ for(const L of layoutsNear(x,z,24)){
+  if(Math.abs(x-L.x)>8||Math.abs(z-L.z)>8)continue;
+  const r=hash2(x*5+z,y,SEED+194001),loot={};const add=(id,n)=>loot[id]=(loot[id]||0)+n;
+  if(L.kind==='tide'){add(B.JADE,4);add(B.AZURE,2);add(B.GOLDINGOT,2);if(r<.5)add(B.DIAMOND,1);add(B.SPLASH_HEAL,1);return loot;}
+  if(L.kind==='manor'){add(B.BREAD,3);add(B.JADE,3);add(B.IRONINGOT,2);if(r<.45)add(B.ENCHBOOK,1);if(r>.7)add(B.SUNAPPLE,1);return loot;}
+  if(L.kind==='trial'){add(B.BREAD,2);add(B.ARROW,12);add(B.TORCH,6);if(r<.5)add(B.SPLASH_SWIFT,1);return loot;}
+ }
+ return _loot19(x,y,z);
+};
+/* map markers */
+const _openMap19=openMap;
+openMap=function(){_openMap19();try{
+ const cv=$('mapCanvas'),g=cv.getContext('2d'),S=cv.width,half=64,cell=S/(half*2);
+ const px=Math.floor(G.pos.x),pz=Math.floor(G.pos.z);
+ for(const L of layoutsNear(px,pz,80)){
+  const mx=(L.x-px+half)*cell,mz=(L.z-pz+half)*cell;if(mx<0||mz<0||mx>S||mz>S)continue;
+  g.font='15px sans-serif';g.fillText(L.kind==='tide'?'🌊':L.kind==='manor'?'🏚️':'⚔️',mx-7,mz+5);}
+ const mi=$('mapInfo');if(mi)mi.textContent+='  |  🌊 '+(isBn()?'জোয়ার মন্দির':'Tide Temple')+'  🏚️ '+(isBn()?'বনের প্রাসাদ':'Forest Manor')+'  ⚔️ '+(isBn()?'পরীক্ষার কক্ষ':'Trial Chamber');
+}catch(e){}};
+/* ================= COMPARATOR + TRIPWIRE ================= */
+function comparatorStrength(x,y,z){
+ let best=0;
+ for(const[dx,dy,dz]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){
+  const bx=x+dx,by=y+dy,bz=z+dz,id=getBlock(bx,by,bz);
+  if(id===B.CHEST||id===B.HOPPER){
+   const store=(typeof chestData!=='undefined'&&chestData[chestKey(bx,by,bz)])||{};
+   const total=Object.values(store).reduce((a,n)=>a+(+n||0),0);
+   best=Math.max(best,total<=0?0:Math.min(15,1+Math.floor(total/64*14)));
+  }
+ }
+ return best;
+}
+let v19T=0;const tripOff=[];
+function circuitTick19(dt){
+ v19T-=dt;if(v19T>0)return;v19T=.18;
+ if(!G.playing||G.dim!=='overworld')return;
+ const px=Math.floor(G.pos.x),py=Math.floor(G.pos.y),pz=Math.floor(G.pos.z);
+ /* comparators near player */
+ for(let x=px-10;x<=px+10;x++)for(let z=pz-10;z<=pz+10;z++)for(let y=Math.max(1,py-5);y<=Math.min(WH-2,py+5);y++){
+  const id=getBlock(x,y,z);if(id!==B.COMPARATOR&&id!==B.COMPARATOR_ON)continue;
+  const on=comparatorStrength(x,y,z)>0;
+  if(on&&id===B.COMPARATOR){setBlock(x,y,z,B.COMPARATOR_ON);sparkUpdate(x,y,z);if(window.__questFlag)window.__questFlag('comparatorOn');}
+  else if(!on&&id===B.COMPARATOR_ON){setBlock(x,y,z,B.COMPARATOR);sparkUpdate(x,y,z);}
+ }
+ /* tripwire: player or mob standing in the cell triggers the whole line */
+ const cells=new Set();
+ const addCell=(x,y,z)=>cells.add(x+','+y+','+z);
+ addCell(px,py-1,pz);addCell(px,py,pz);addCell(px,py+1,pz);
+ for(const m of mobs){const p=m.grp.position;addCell(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z));}
+ for(const k of cells){
+  const[x,y,z]=k.split(',').map(Number);
+  if(getBlock(x,y,z)!==B.TRIPWIRE)continue;
+  /* flood the connected line (max 24) */
+  const seen=new Set([k]),q=[[x,y,z]];
+  while(q.length&&seen.size<24){const[a,b,c]=q.shift();
+   for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const nk=(a+dx)+','+b+','+(c+dz);
+    if(!seen.has(nk)&&getBlock(a+dx,b,c+dz)===B.TRIPWIRE){seen.add(nk);q.push([a+dx,b,c+dz]);}}}
+  for(const kk of seen){const[a,b,c]=kk.split(',').map(Number);setBlock(a,b,c,B.TRIPWIRE_ON);tripOff.push({x:a,y:b,z:c,t:performance.now()+900});}
+  sparkUpdate(x,y,z);SFX.click();if(window.__questFlag)window.__questFlag('tripwireOn');
+ }
+ const now=performance.now();
+ for(let i=tripOff.length-1;i>=0;i--)if(now>tripOff[i].t){const f=tripOff[i];tripOff.splice(i,1);
+  if(getBlock(f.x,f.y,f.z)===B.TRIPWIRE_ON){setBlock(f.x,f.y,f.z,B.TRIPWIRE);sparkUpdate(f.x,f.y,f.z);}}
+ /* structure discovery + trial waves */
+ for(const L of layoutsNear(G.pos.x,G.pos.z,30)){
+  const d=Math.hypot(L.x-G.pos.x,L.z-G.pos.z);
+  if(d<17&&Math.abs(L.y-G.pos.y)<14){
+   const flag=L.kind==='tide'?'foundTide':L.kind==='manor'?'foundManor':'foundTrial';
+   if(window.__questFlag&&!(questState().flags[flag])){
+    toast(L.kind==='tide'?T('🌊 জোয়ার মন্দির পেয়েছ! ভেতরে গুপ্তধন, কিন্তু মনস্টারও আছে','🌊 You found the Tide Temple! Treasure inside — and monsters')
+     :L.kind==='manor'?T('🏚️ বনের প্রাসাদ পেয়েছ! ঘরে ঘরে বাক্স খুঁজো','🏚️ You found the Forest Manor! Search the rooms for chests')
+     :T('⚔️ পরীক্ষার কক্ষ! ভল্টের কাছে গেলে ঢেউয়ে মনস্টার আসবে — জিতলে পরীক্ষার চাবি','⚔️ Trial Chamber! Approach the vault and waves will come — win a Trial Key'),5600);
+    window.__questFlag(flag);
+   }
+  }
+  if(L.kind==='trial')trialTick(L,d);
+ }
+}
+let trialWave=null;
+function trialTick(L,d){
+ const key=L.x+','+L.y+','+L.z,s=v19();
+ if(s.trialDone[key])return;
+ if(d>10||Math.abs(L.y-G.pos.y)>8){if(trialWave&&trialWave.key===key&&d>26)trialWave=null;return;}
+ if(!trialWave||trialWave.key!==key){trialWave={key,wave:0,alive:[]};
+  toast(T('⚔️ পরীক্ষা শুরু! ৩ ঢেউ ঠেকাও','⚔️ The trial begins! Survive 3 waves'),4200);SFX.boom();}
+ trialWave.alive=trialWave.alive.filter(m=>mobs.includes(m)&&m.hp>0);
+ if(trialWave.alive.length)return;
+ trialWave.wave++;
+ if(trialWave.wave>3){
+  s.trialDone[key]=1;markSaveDirty();trialWave=null;
+  give(B.TRIALKEY,1);ensureHotbar(B.TRIALKEY,false);addXP(20);
+  toast(T('🏆 পরীক্ষা জিতেছ! পরীক্ষার চাবি পেলে — ভল্টে ব্যবহার করো','🏆 Trial won! You got a Trial Key — use it on the vault'),5600);
+  SFX.level();updateHUD();refreshHand();if(window.__questFlag)window.__questFlag('trialWon');return;
+ }
+ const kinds=[['zombie','zombie','skeleton'],['skeleton','spider','zombie','slime'],['hexer','skeleton','zombie','spider','gloomwalker']][trialWave.wave-1];
+ for(const kind of kinds){
+  const a=Math.random()*Math.PI*2;
+  const m=makeMob(kind,L.x+Math.cos(a)*4.5+.5,L.y+1.01,L.z+Math.sin(a)*4.5+.5);
+  trialWave.alive.push(m);}
+ toast(T('⚔️ ঢেউ '+trialWave.wave+'/৩','⚔️ Wave '+trialWave.wave+'/3'),2600);
+}
+/* ================= SPLASH TONICS ================= */
+const splashProj=[];
+function throwSplash(id){
+ const dir=new THREE.Vector3();camera.getWorldDirection(dir);
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(.28,.28,.28),
+  new THREE.MeshBasicMaterial({color:{[B.SPLASH_HEAL]:0xe02b6a,[B.SPLASH_SWIFT]:0x3dd8c8,[B.SPLASH_EMBER]:0xf07f13,[B.SPLASH_REGEN]:0x57d93d,[B.SPLASH_JUMP]:0xf2d13d,[B.SPLASH_NIGHT]:0x7b2dbe}[id]||0xffffff}));
+ mesh.position.set(G.pos.x,G.pos.y+1.55,G.pos.z);scene.add(mesh);
+ splashProj.push({id,m:mesh,v:dir.multiplyScalar(15).add(new THREE.Vector3(0,3.2,0)),life:4});
+ if(G.mode==='survival')take(id,1);
+ G.swing=1;SFX.pop();updateHUD();refreshHand();
+ if(window.__questFlag)window.__questFlag('splashThrown');
+ return 1;
+}
+function splashBurst(id,p){
+ spawnParticles(p.x,p.y,p.z,id===B.SPLASH_EMBER?B.TORCH:B.GLASS,26);SFX.pop();
+ const nearP=G.pos.distanceTo(p)<4.2;
+ if(nearP){
+  if(id===B.SPLASH_HEAL)G.health=Math.min(20,G.health+6);
+  else if(id===B.SPLASH_SWIFT)G.speedT=Math.max(G.speedT||0,40);
+  else if(id===B.SPLASH_EMBER){G.fireResT=Math.max(G.fireResT||0,60);G.burnT=0;}
+  else if(id===B.SPLASH_REGEN)G.regenTonicT=Math.max(G.regenTonicT||0,35);
+  else if(id===B.SPLASH_JUMP)G.jumpT=Math.max(G.jumpT||0,45);
+  else if(id===B.SPLASH_NIGHT)G.nightEyeT=Math.max(G.nightEyeT||0,70);
+  toast('🧪 '+itemName(id)+'!',2400);updateHUD();
+ }
+ for(const m of[...mobs]){
+  if(m.grp.position.distanceTo(p)>4.2)continue;
+  if(id===B.SPLASH_HEAL&&!m.hostile)m.hp=Math.min(m.maxhp,m.hp+8);
+  else if(id===B.SPLASH_EMBER&&m.hostile)hurtMob(m,7,p);
+  else if(id===B.SPLASH_SWIFT&&m.hostile)m.slowT=4;
+ }
+}
+function splashTick(dt){
+ for(let i=splashProj.length-1;i>=0;i--){const s=splashProj[i];
+  s.v.y-=16*dt;s.m.position.addScaledVector(s.v,dt);s.life-=dt;
+  const p=s.m.position;
+  const hitBlock=SOLID(getBlock(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z)));
+  const hitMob=mobs.some(m=>m.grp.position.distanceTo(p)<1);
+  if(hitBlock||hitMob||s.life<=0||p.y<1){splashBurst(s.id,p.clone());scene.remove(s.m);splashProj.splice(i,1);}}
+}
+/* ================= doPlace hooks: splash / vault / comparator info / piston facing ================= */
+const _doPlace19=doPlace;
+doPlace=function(){
+ const held=G.hotbar[G.sel];
+ const hit=raycastVoxel(G.mode==='creative'?6:5);
+ if(hit&&(hit.id===B.COMPARATOR||hit.id===B.COMPARATOR_ON)){
+  const st=comparatorStrength(hit.x,hit.y,hit.z);
+  toast(T('🔌 তুলনাকারী: পাশের বাক্সের ভরাট অনুযায়ী শক্তি '+st+'/15'+(st?' — চালু!':' — বাক্স খালি, বন্ধ'),
+          '🔌 Comparator: strength '+st+'/15 from the neighbouring chest'+(st?' — ON!':' — chest empty, OFF')),3600);
+  return 1;}
+ if(hit&&hit.id===B.VAULT){
+  const key=hit.x+','+hit.y+','+hit.z,s=v19();
+  if(s.vaultClaimed[key]){toast(T('🔐 এই ভল্টের পুরস্কার নেওয়া হয়ে গেছে','🔐 This vault has already been claimed'),3000);return 1;}
+  if(held!==B.TRIALKEY){toast(T('🔐 ভল্ট খুলতে পরীক্ষার চাবি লাগবে — পরীক্ষার কক্ষে ৩ ঢেউ জিতে চাবি পাও','🔐 The vault needs a Trial Key — win the 3 waves in a Trial Chamber'),4200);return 1;}
+  if(G.mode==='survival')take(B.TRIALKEY,1);
+  s.vaultClaimed[key]=1;markSaveDirty();
+  give(B.JADE,14);give(B.DIAMOND,2);give(B.ENCHBOOK,1);give(B.SUNAPPLE,1);addXP(30);
+  toast(T('🎁 ভল্ট খুলেছে! ১৪ জেড, ২ হীরা, রুন বই আর সূর্য-আপেল!','🎁 Vault opened! 14 Jade, 2 diamonds, a Rune Book and a Sun Apple!'),5600);
+  SFX.level();updateHUD();refreshHand();if(window.__questFlag)window.__questFlag('vaultOpened');return 1;}
+ if(SPLASH_OF[held])return throwSplash(held);
+ const r=_doPlace19();
+ if(r===1&&(held===B.PISTON||held===B.STICKYPISTON)){
+  const h2=raycastVoxel(G.mode==='creative'?6:5);
+  if(h2){const tx=h2.x+h2.nx,ty=h2.y+h2.ny,tz=h2.z+h2.nz;
+   if(getBlock(tx,ty,tz)===held){
+    let dir;
+    if(G.pitch>.65)dir=[0,1,0];else if(G.pitch<-.65)dir=[0,-1,0];
+    else{const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);dir=Math.abs(fx)>=Math.abs(fz)?[Math.sign(fx),0,0]:[0,0,Math.sign(fz)];}
+    v19().pistonDir[G.dim+'|'+tx+','+ty+','+tz]=dir;markSaveDirty();
+    toast(T('🔩 পিস্টন মুখ করেছে: ','🔩 Piston facing: ')+(dir[1]===1?T('উপরে','up'):dir[1]===-1?T('নিচে','down'):dir[0]===1?T('পূবে','east'):dir[0]===-1?T('পশ্চিমে','west'):dir[2]===1?T('দক্ষিণে','south'):T('উত্তরে','north')),2600);
+   }}}
+ if(r===1&&(held===B.COMPARATOR||held===B.TRIPWIRE))sparkUpdate(Math.floor(G.pos.x),Math.floor(G.pos.y),Math.floor(G.pos.z));
+ return r;
+};
+/* ================= VILLAGER TRADE LEVELLING ================= */
+const LV_XP=[0,3,8,16,28]; /* trades needed for level 1..5 */
+TRADES.push(
+ {sec:'sell',give:B.HONEY,gn:2,get:B.JADE,tn:4,lvl:2},
+ {sec:'buy',give:B.JADE,gn:3,get:B.LANTERN,tn:2,lvl:2},
+ {sec:'sell',give:B.IVORY,gn:1,get:B.JADE,tn:6,lvl:3},
+ {sec:'buy',give:B.JADE,gn:7,get:B.SUNAPPLE,tn:1,lvl:3},
+ {sec:'sell',give:B.TIGERHIDE,gn:1,get:B.JADE,tn:7,lvl:4},
+ {sec:'buy',give:B.JADE,gn:12,get:B.ENCHBOOK,tn:1,lvl:4},
+ {sec:'buy',give:B.JADE,gn:16,get:B.HELM_D,tn:1,lvl:5},
+ {sec:'buy',give:B.JADE,gn:10,get:B.SPLASH_HEAL,tn:2,lvl:5});
+if(typeof TRADE_BN!=='undefined'){TRADE_BN[B.HONEY]='মধুর জার';TRADE_BN[B.LANTERN]='লণ্ঠন';TRADE_BN[B.IVORY]='হাতির দাঁত';TRADE_BN[B.SUNAPPLE]='সূর্য-আপেল';TRADE_BN[B.TIGERHIDE]='বাঘের চামড়া';TRADE_BN[B.ENCHBOOK]='রুন বই';TRADE_BN[B.HELM_D]='হীরার শিরস্ত্রাণ';TRADE_BN[B.SPLASH_HEAL]='ছোড়া সারানো টনিক';}
+function tradeKey(v){if(!v)return 'anon';return (v.vkey||((v.home?v.home.x+','+v.home.z:Math.round(v.grp.position.x)+','+Math.round(v.grp.position.z))))+'|'+(v.prof||'');}
+function tradeLevel(v){const s=v19().tradeLv[tradeKey(v)]||{xp:0};let lv=1;LV_XP.forEach((need,i)=>{if(s.xp>=need)lv=i+1;});return{lv,xp:s.xp};}
+const _refreshTrade19=refreshTrade;
+refreshTrade=function(){
+ _refreshTrade19();
+ try{
+  const v=G._tradeVil,{lv,xp}=tradeLevel(v),bn=isBn();
+  const list=$('tradeList');if(!list)return;
+  const trades=TRADES.filter(t=>v&&v.wander?!!t.wander:!t.wander);
+  const rows=list.querySelectorAll('.recipe');let locked=0;
+  rows.forEach((row,i)=>{const t=trades[i];if(!t)return;
+   if((t.lvl||1)>lv){row.remove();locked++;}
+   row.addEventListener('click',()=>{
+    const s=v19();const k=tradeKey(v);s.tradeLv[k]=s.tradeLv[k]||{xp:0};
+    const before=tradeLevel(v).lv;s.tradeLv[k].xp++;markSaveDirty();
+    const after=tradeLevel(v).lv;
+    refreshTrade();
+    if(after>before){toast(bn?('⭐ গ্রামবাসীর লেভেল বেড়েছে: লেভেল '+after+'! নতুন কেনাবেচা খুলেছে'):('⭐ Villager level up: level '+after+'! New trades unlocked'),4600);SFX.level();}
+   },{once:true});
+  });
+  const head=document.createElement('div');head.className='invSec';
+  const next=lv<5?LV_XP[lv]:null;
+  head.textContent=(bn?'⭐ এই গ্রামবাসীর লেভেল: ':'⭐ Villager level: ')+lv+'/5'
+   +(next?(bn?' — আরও '+(next-xp)+'বার কেনাবেচা করলে লেভেল '+(lv+1):' — '+(next-xp)+' more trades to level '+(lv+1)):(bn?' — সর্বোচ্চ লেভেল!':' — max level!'))
+   +(locked?(bn?' • 🔒 '+locked+'টা কেনাবেচা লেভেল বাড়লে খুলবে':' • 🔒 '+locked+' trades unlock at higher levels'):'');
+  list.prepend(head);
+ }catch(e){}
+};
+/* ================= CREATIVE SEARCH ================= */
+let invQuery='';
+const _openInv19=openInv;
+openInv=function(){
+ _openInv19();
+ try{
+  const grid=$('invGrid');if(!grid)return;
+  const byName={};
+  for(const id of Object.keys(NAMES)){byName[NAMES[id]]=id;if(NAMES_BN[id])byName[NAMES_BN[id]]=id;}
+  grid.querySelectorAll('.invItem').forEach(el=>{
+   const nm=el.querySelector('.nm');const id=nm?byName[nm.textContent.replace(' ✨','')]:null;
+   el.dataset.search=((id?(NAMES[id]||'')+' '+(NAMES_BN[id]||''):el.textContent)||'').toLowerCase();
+  });
+  let inp=$('invSearch');
+  if(!inp){inp=document.createElement('input');inp.id='invSearch';inp.type='search';
+   inp.style.cssText='width:100%;box-sizing:border-box;padding:11px 12px;margin:8px 0;border:2px solid #555;border-radius:10px;font-size:16px';
+   grid.before(inp);
+   inp.addEventListener('input',()=>{invQuery=inp.value.trim().toLowerCase();filterInv19();});
+   inp.addEventListener('keydown',e=>e.stopPropagation());
+  }
+  inp.placeholder=isBn()?'🔍 খুঁজো — যেমন: হীরা, piston, টনিক…':'🔍 Search — e.g. diamond, পিস্টন, tonic…';
+  inp.style.display=G.mode==='creative'?'block':'none';
+  if(inp.value!==invQuery)inp.value=invQuery;
+  filterInv19();
+ }catch(e){}
+};
+function filterInv19(){
+ const grid=$('invGrid');if(!grid)return;let shown=0;
+ grid.querySelectorAll('.invItem').forEach(el=>{
+  const ok=!invQuery||(el.dataset.search||'').includes(invQuery);
+  el.style.display=ok?'':'none';if(ok)shown++;});
+ let none=$('invNone');
+ if(!shown&&invQuery){if(!none){none=document.createElement('p');none.id='invNone';none.style.cssText='grid-column:1/-1;color:#555;font-size:15px';grid.appendChild(none);}
+  none.textContent=isBn()?'কিছু পাওয়া যায়নি — অন্য নামে খুঁজো':'Nothing found — try another name';none.style.display='';}
+ else if(none)none.style.display='none';
+}
+/* ================= KEY REBINDING + TOUCH SIZE ================= */
+const KEY_ACTIONS=[
+ ['forward','KeyW','সামনে','Forward'],['back','KeyS','পেছনে','Back'],['left','KeyA','বামে','Left'],['right','KeyD','ডানে','Right'],
+ ['jump','Space','লাফ','Jump'],['sprint','ShiftLeft','দৌড়','Sprint'],['sneak','KeyC','চুপিচুপি','Sneak'],
+ ['inventory','KeyE','ব্যাগ','Inventory'],['fly','KeyF','ওড়া (ক্রিয়েটিভ)','Fly (Creative)']];
+let keyBinds={};
+try{keyBinds=JSON.parse(localStorage.getItem('bh_keys')||'{}');}catch(e){}
+KEY_ACTIONS.forEach(([a,def])=>{if(!keyBinds[a])keyBinds[a]=def;});
+function saveBinds(){try{localStorage.setItem('bh_keys',JSON.stringify(keyBinds));}catch(e){}}
+let listeningFor=null;
+document.addEventListener('keydown',e=>{
+ if(listeningFor){
+  e.preventDefault();e.stopPropagation();
+  if(e.code!=='Escape'){
+   for(const[a]of KEY_ACTIONS)if(keyBinds[a]===e.code&&a!==listeningFor)keyBinds[a]=''; /* clear conflicts */
+   keyBinds[listeningFor]=e.code;saveBinds();
+  }
+  listeningFor=null;renderKeyRows();return;
+ }
+ const act=KEY_ACTIONS.find(([a])=>keyBinds[a]===e.code);
+ const defAct=KEY_ACTIONS.find(([,def])=>def===e.code);
+ if(act&&keyBinds[act[0]]!==act[1]){
+  /* rebound key: translate to the default code the game reads */
+  if(act[0]==='inventory'){if(G.playing){SFX.click();openInv();}e.stopPropagation();return;}
+  if(act[0]==='fly'){if(G.playing&&G.mode==='creative')setFly(!G.fly);e.stopPropagation();return;}
+  keys[act[1]]=true;
+ }
+ if(defAct&&keyBinds[defAct[0]]!==e.code){keys[defAct[1]]=false;e.stopPropagation();}
+},true);
+document.addEventListener('keyup',e=>{
+ const act=KEY_ACTIONS.find(([a])=>keyBinds[a]===e.code);
+ if(act&&keyBinds[act[0]]!==act[1])keys[act[1]]=false;
+ const defAct=KEY_ACTIONS.find(([,def])=>def===e.code);
+ if(defAct&&keyBinds[defAct[0]]!==e.code){keys[defAct[1]]=false;e.stopPropagation();}
+},true);
+function keyLabel(code){return code?code.replace('Key','').replace('Digit','').replace('ShiftLeft','Shift').replace('ControlLeft','Ctrl'):T('— নেই —','— none —');}
+function renderKeyRows(){
+ const box=$('keyRows');if(!box)return;const bn=isBn();
+ box.innerHTML='';
+ for(const[a,def,bnN,enN]of KEY_ACTIONS){
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:15px';
+  const lab=document.createElement('span');lab.textContent=bn?bnN:enN;
+  const btn=document.createElement('button');btn.className='togbtn';btn.style.minWidth='110px';
+  btn.textContent=listeningFor===a?(bn?'কী চাপো…':'Press a key…'):keyLabel(keyBinds[a]);
+  btn.addEventListener('click',()=>{listeningFor=a;renderKeyRows();});
+  row.append(lab,btn);box.appendChild(row);
+ }
+ const h=$('keyHead');if(h)h.textContent=bn?'⌨️ কী বদলাও (কম্পিউটার)':'⌨️ Key bindings (computer)';
+ const rs=$('keyReset');if(rs)rs.textContent=bn?'আগের মতো করো':'Reset defaults';
+ const th=$('touchSizeL');if(th)th.textContent=bn?'📱 টাচ বাটনের মাপ':'📱 Touch button size';
+}
+let touchScale=1;try{touchScale=parseFloat(localStorage.getItem('bh_touch')||'1')||1;}catch(e){}
+function applyTouchScale(){
+ let st=$('touchScaleStyle');
+ if(!st){st=document.createElement('style');st.id='touchScaleStyle';document.head.appendChild(st);}
+ st.textContent='.abtn{transform:scale('+touchScale+')}#joyBase{transform:scale('+touchScale+');transform-origin:bottom left}';
+ document.querySelectorAll('#touchSizeSeg button').forEach(b=>b.classList.toggle('on',Math.abs(parseFloat(b.dataset.ts)-touchScale)<.01));
+}
+function openSettings19(fromPause){
+ if(fromPause){const pp=$('pausePanel');if(pp)pp.style.display='none';}
+ $('settingsPanel').style.display='flex';
+ try{
+  const box=$('settingsPanel').querySelector('.box');if(!box||$('keyRows')){renderKeyRows();applyTouchScale();return;}
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<div class="setrow"><label id="keyHead"></label></div><div id="keyRows"></div>'
+   +'<button class="mcbtn" id="keyReset" style="width:100%;margin:6px 0"></button>'
+   +'<div class="setrow"><label id="touchSizeL"></label></div>'
+   +'<div class="seg" id="touchSizeSeg"><button data-ts="0.85">S</button><button data-ts="1">M</button><button data-ts="1.2">L</button></div>';
+  const close=$('btnCloseSettings');box.insertBefore(wrap,close);
+  $('keyReset').addEventListener('click',()=>{KEY_ACTIONS.forEach(([a,def])=>keyBinds[a]=def);saveBinds();renderKeyRows();});
+  wrap.querySelectorAll('#touchSizeSeg button').forEach(b=>b.addEventListener('click',()=>{
+   touchScale=parseFloat(b.dataset.ts);try{localStorage.setItem('bh_touch',String(touchScale));}catch(e){}applyTouchScale();}));
+  renderKeyRows();applyTouchScale();
+ }catch(e){}
+};
+if($('btnGear'))$('btnGear').addEventListener('click',()=>openSettings19(false));
+if($('btnSettings2'))$('btnSettings2').addEventListener('click',()=>openSettings19(true));
+applyTouchScale();
+/* ================= QUESTS for new systems ================= */
+QUEST_DEFS.push(
+ ['tide','adventure','raid','জোয়ার মন্দির','Tide Temple','সমুদ্রের নিচে জোয়ার মন্দির খুঁজে পাও (মানচিত্রে 🌊)','Find the Tide Temple under the sea (🌊 on the map)','tide',[[B.JADE,10],[B.AZURE,2]],25],
+ ['manor','adventure','trade','বনের প্রাসাদ','Forest Manor','বনের ভেতর প্রাসাদ খুঁজে পাও (মানচিত্রে 🏚️)','Find the Forest Manor (🏚️ on the map)','manor',[[B.JADE,8],[B.BREAD,4]],20],
+ ['trial','adventure','armor','পরীক্ষার কক্ষ','Trial Chamber','পরীক্ষার কক্ষে ৩ ঢেউ জিতে ভল্ট খোলো','Win 3 waves in a Trial Chamber and open the vault','trial',[[B.JADE,16],[B.DIAMOND,1]],40],
+ ['sparkplus','machine','observer','তুলনাকারী ও ফাঁদ-সুতো','Comparator & Tripwire','তুলনাকারী চালু করো অথবা ফাঁদ-সুতোয় পা দাও','Trigger a comparator or step on a tripwire','sparkplus',[[B.REDSTONE,6],[B.JADE,6]],18],
+ ['splash','mastery','farm','ছোড়া টনিক','Splash!','একটা ছোড়া টনিক ছুড়ে মারো','Throw a splash tonic','splash',[[B.SPLASH_HEAL,2]],12]);
+QUEST_DEFS.forEach(q=>QUEST_BY_ID[q[0]]=q);
+const _questCond19=questCond;
+questCond=function(key,c,st){
+ if(key==='tide')return !!st.flags.foundTide;
+ if(key==='manor')return !!st.flags.foundManor;
+ if(key==='trial')return !!st.flags.trialWon||!!st.flags.vaultOpened;
+ if(key==='sparkplus')return !!st.flags.comparatorOn||!!st.flags.tripwireOn;
+ if(key==='splash')return !!st.flags.splashThrown;
+ return _questCond19(key,c,st);
+};
+/* ================= tick ================= */
+const _parityTick19=parityTick;
+parityTick=function(dt){_parityTick19(dt);try{circuitTick19(dt);splashTick(dt);}catch(e){}};
+window.__v19={layoutsNear,tideLayout,manorLayout,trialLayout,comparatorStrength,throwSplash,tradeLevel,keyBinds,filterInv19,circuitTick19};
+})();
 
 </script>
 </body>
